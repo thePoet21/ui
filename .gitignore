@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+.expo
+.expo-shared
+expo-env.d.ts
+*.tsbuildinfo
+.claude/settings.local.json
+npm-debug.log*

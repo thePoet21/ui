@@ -1,0 +1,40 @@
+/**
+ * Named components for the glyphs the pack uses internally. They are thin
+ * wrappers over <Icon name="…"> so they follow the theme's icon style and
+ * any override a system registers (e.g. redraw "close" once, everywhere).
+ */
+import { createIcon } from './icons/Icon'
+
+export const XIcon = createIcon('close')
+export const CheckIcon = createIcon('check')
+export const ChevronDown = createIcon('chevron-down')
+export const ChevronRight = createIcon('chevron-right')
+export const ChevronLeft = createIcon('chevron-left')
+export const ChevronsUpDown = createIcon('chevrons-up-down')
+export const ArrowUp = createIcon('arrow-up')
+export const ArrowDown = createIcon('arrow-down')
+export const ArrowLeft = createIcon('arrow-left')
+export const SearchIcon = createIcon('search')
+export const InfoIcon = createIcon('info')
+export const AlertTriangle = createIcon('warning')
+export const CheckCircle = createIcon('success')
+export const XCircle = createIcon('error')
+export const Clock = createIcon('pending')
+export const Dot = createIcon('dot')
+export const MenuIcon = createIcon('menu')
+export const MoreH = createIcon('more')
+export const UploadIcon = createIcon('upload')
+export const FileIcon = createIcon('file')
+export const InboxIcon = createIcon('inbox')
+export const DownloadIcon = createIcon('download')
+export const ColumnsIcon = createIcon('columns')
+export const SidebarIcon = createIcon('sidebar')
+export const SunIcon = createIcon('sun')
+export const MoonIcon = createIcon('moon')
+export const BellIcon = createIcon('bell')
+export const LogoutIcon = createIcon('logout')
+export const TrendUp = createIcon('trend-up')
+export const TrendDown = createIcon('trend-down')
+export const FilterIcon = createIcon('filter')
+export const FileSheetIcon = createIcon('file-sheet')
+export const FilePdfIcon = createIcon('file-pdf')

@@ -1,0 +1,26 @@
+{
+  "name": "kiln-ui-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "systems/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @kiln/starter",
+    "dev:showcase": "npm run dev -w @kiln/showcase",
+    "build:ui": "npm run build -w @kiln/ui",
+    "build": "npm run build -w @kiln/core && npm run build -w @kiln/ui && npm run build -w @kiln/showcase && npm run build -w @kiln/starter",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "new-system": "node scripts/create-system.mjs",
+    "build:core": "npm run build -w @kiln/core",
+    "dev:mobile": "npm run web -w @kiln/mobile",
+    "mobile": "npm run start -w @kiln/mobile"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@types/react": "19.3.0"
+  }
+}

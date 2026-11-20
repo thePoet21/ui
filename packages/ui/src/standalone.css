@@ -1,0 +1,6 @@
+/* Built into dist/kiln.css — Tailwind theme + utilities used by the pack, without preflight,
+   so it can sit beside an existing Tailwind v3 / Bootstrap stylesheet. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./styles.css";

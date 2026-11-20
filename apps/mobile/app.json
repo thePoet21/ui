@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Starter System",
+    "slug": "kiln-starter",
+    "scheme": "kilnstarter",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.example.kilnstarter" },
+    "android": { "package": "com.example.kilnstarter", "edgeToEdgeEnabled": true },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": false }
+  }
+}

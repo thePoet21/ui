@@ -1,0 +1,18 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "customConditions": [
+      "source",
+      "react-native"
+    ],
+    "noUnusedLocals": true
+  },
+  "include": [
+    "app",
+    "src",
+    "../starter/src/system.config.ts",
+    "../starter/src/data/mock.ts",
+    "../starter/src/lib/money.ts"
+  ]
+}

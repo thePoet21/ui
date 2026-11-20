@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@kiln/ui/styles.css";
+
+/* Let Tailwind see this app's own classes. */
+@source "./";
