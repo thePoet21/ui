@@ -20,6 +20,7 @@
     "dev:website": "npm run dev -w @thepoet21/website",
     "release": "npm run build:core && npm run build:ui && npm publish -w @thepoet21/core -w @thepoet21/ui -w @thepoet21/native -w @thepoet21/blade2react",
     "blade2react": "node packages/blade2react/bin/blade2react.js",
+    "deploy-and-convert": "node scripts/deploy-and-convert.mjs",
     "test": "npm run test --workspaces --if-present"
   },
   "overrides": {
