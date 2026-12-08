@@ -14,12 +14,23 @@ packages/core      @thepoet21/core   — platform-free: theme + presets, icon dr
                                        statuses, formatters, useForm, dates, Excel writer, PDF layouts
 packages/ui        @thepoet21/ui     — web components + website blocks (Tailwind v4)
 packages/native    @thepoet21/native — React Native / Expo components (same names and props)
+packages/blade2react  @thepoet21/blade2react — CLI: Laravel Blade views -> Inertia + React pages
 apps/starter       web admin system (copy this per system)
 apps/mobile        Expo app that reuses the web starter's config, data and helpers
 apps/showcase      every web component and icon, live theme switching
 apps/website       a complete demo website built from the site blocks, with a live Customize panel
 scripts/           create-system.mjs — scaffolds systems/<name> from the starter
 ```
+
+## Moving a Laravel app from Blade to React
+
+```bash
+npm run blade2react -- /path/to/laravel-app            # dry run
+npm run blade2react -- /path/to/laravel-app --write    # convert
+```
+
+It writes Inertia + React pages and switches controllers and routes for pages that convert
+completely. Most real pages need some hand work; see [packages/blade2react](packages/blade2react/README.md).
 
 ## Websites
 

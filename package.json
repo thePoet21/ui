@@ -18,7 +18,9 @@
     "dev:mobile": "npm run web -w @thepoet21/mobile",
     "mobile": "npm run start -w @thepoet21/mobile",
     "dev:website": "npm run dev -w @thepoet21/website",
-    "release": "npm run build:core && npm run build:ui && npm publish -w @thepoet21/core -w @thepoet21/ui -w @thepoet21/native"
+    "release": "npm run build:core && npm run build:ui && npm publish -w @thepoet21/core -w @thepoet21/ui -w @thepoet21/native -w @thepoet21/blade2react",
+    "blade2react": "node packages/blade2react/bin/blade2react.js",
+    "test": "npm run test --workspaces --if-present"
   },
   "overrides": {
     "react": "19.3.0",
