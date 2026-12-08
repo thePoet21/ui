@@ -14,12 +14,34 @@ packages/core      @thepoet21/core   — platform-free: theme + presets, icon dr
                                        statuses, formatters, useForm, dates, Excel writer, PDF layouts
 packages/ui        @thepoet21/ui     — web components + website blocks (Tailwind v4)
 packages/native    @thepoet21/native — React Native / Expo components (same names and props)
+packages/blade2react  @thepoet21/blade2react — CLI: Laravel Blade views -> Inertia + React pages
 apps/starter       web admin system (copy this per system)
 apps/mobile        Expo app that reuses the web starter's config, data and helpers
 apps/showcase      every web component and icon, live theme switching
 apps/website       a complete demo website built from the site blocks, with a live Customize panel
 scripts/           create-system.mjs — scaffolds systems/<name> from the starter
 ```
+
+## Moving a Laravel app from Blade to React
+
+The smart conversion pipeline checks for existing dependencies and skips redundant steps:
+
+```bash
+npm run deploy-and-convert -- /path/to/laravel-app --dry-run       # preview
+npm run deploy-and-convert -- /path/to/laravel-app                 # convert
+npm run deploy-and-convert -- /path/to/laravel-app --agent claude  # with AI
+```
+
+It writes Inertia + React pages and switches controllers and routes for pages that convert
+completely. Most real pages need some hand work; see [packages/blade2react](packages/blade2react/README.md).
+
+**New:** See [Deploy and Convert guide](docs/DEPLOY_AND_CONVERT.md) for a full workflow:
+- Running conversions on live Laravel systems
+- Testing incrementally
+- Documenting learnings for future projects
+- Using AI agents to auto-fix TODOs
+
+Step-by-step instructions: [usage guide](docs/USAGE.md).
 
 ## Websites
 

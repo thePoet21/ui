@@ -2,6 +2,14 @@
 
 `@thepoet21/core`, `@thepoet21/ui` and `@thepoet21/native` are released together under one version.
 
+## Unreleased
+
+### Added
+
+- `@thepoet21/blade2react`: a CLI that converts Laravel Blade views to Inertia + React pages and
+  updates controllers and routes. `--agent claude|copilot|codex|grok` has a coding agent finish
+  what it cannot translate.
+
 ## 0.2.0
 
 ### Breaking

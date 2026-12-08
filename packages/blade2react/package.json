@@ -1,0 +1,15 @@
+{
+  "name": "@thepoet21/blade2react",
+  "version": "0.2.0",
+  "description": "Convert Laravel Blade views to Inertia + React pages and update controllers and routes.",
+  "license": "MIT",
+  "author": "thePoet21 (https://github.com/thePoet21)",
+  "repository": { "type": "git", "url": "git+https://github.com/thePoet21/ui.git", "directory": "packages/blade2react" },
+  "keywords": ["laravel", "blade", "inertia", "react", "codemod"],
+  "type": "module",
+  "bin": { "blade2react": "bin/blade2react.js" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "publishConfig": { "access": "public" }
+}
