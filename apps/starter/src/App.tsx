@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { AppShell, Input, KilnProvider, icons } from '@kiln/ui'
+import { AppShell, Input, PoetProvider, icons } from '@thepoet21/ui'
 import { nav, system, theme } from './system.config'
 import { RouterLink } from './lib/RouterLink'
 import { useAuth, AuthProvider } from './lib/auth'
@@ -52,7 +52,7 @@ function TitleSync() {
 export function App() {
   const { pathname } = useLocation()
   return (
-    <KilnProvider theme={theme} linkComponent={RouterLink} currentPath={pathname} storageKey={system.themeStorageKey}>
+    <PoetProvider theme={theme} linkComponent={RouterLink} currentPath={pathname} storageKey={system.themeStorageKey}>
       <AuthProvider>
         <TitleSync />
         <Routes>
@@ -68,6 +68,6 @@ export function App() {
           </Route>
         </Routes>
       </AuthProvider>
-    </KilnProvider>
+    </PoetProvider>
   )
 }

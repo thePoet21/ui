@@ -1,5 +1,5 @@
 {
-  "name": "@kiln/starter",
+  "name": "@thepoet21/starter",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,14 +10,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@kiln/ui": "*",
+    "@thepoet21/ui": "*",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-router-dom": "^7.18.5",
     "recharts": "^3.10.1",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
-    "@kiln/core": "*"
+    "@thepoet21/core": "*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",

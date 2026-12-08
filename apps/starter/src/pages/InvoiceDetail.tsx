@@ -16,7 +16,7 @@ import {
   exportDocumentPdf,
   toast,
   icons,
-} from '@kiln/ui'
+} from '@thepoet21/ui'
 import { invoiceStore, useInvoices } from '../data/mock'
 import { date, exportDefaults, money } from '../lib/money'
 import { system } from '../system.config'

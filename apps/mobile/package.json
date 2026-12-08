@@ -1,5 +1,5 @@
 {
-  "name": "@kiln/mobile",
+  "name": "@thepoet21/mobile",
   "version": "0.1.0",
   "private": true,
   "main": "expo-router/entry",
@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.17",
-    "@kiln/core": "*",
-    "@kiln/native": "*",
+    "@thepoet21/core": "*",
+    "@thepoet21/native": "*",
     "expo": "58.0.25",
     "expo-constants": "~58.0.16",
     "expo-file-system": "~58.0.13",

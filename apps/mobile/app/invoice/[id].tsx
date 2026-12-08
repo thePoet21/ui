@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router/stack'
 import { router, useLocalSearchParams } from 'expo-router'
 import { View } from 'react-native'
-import { Alert, Button, DescriptionList, EmptyState, IconButton, Menu, PageHeader, Progress, Screen, Section, Steps, Text, Timeline, confirm, toast, useDocumentPdf } from '@kiln/native'
+import { Alert, Button, DescriptionList, EmptyState, IconButton, Menu, PageHeader, Progress, Screen, Section, Steps, Text, Timeline, confirm, toast, useDocumentPdf } from '@thepoet21/native'
 import { date, exportDefaults, invoiceStore, money, system, useInvoices } from '../../src/shared'
 
 export default function InvoiceDetail() {

@@ -1,11 +1,11 @@
 import { useState, type ReactNode } from 'react'
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native'
-import { alpha, displayValue, type ExportColumn, type ExportOptions, type Tone } from '@kiln/core'
+import { alpha, displayValue, type ExportColumn, type ExportOptions, type Tone } from '@thepoet21/core'
 import { useToneColors } from '../Badge'
 import { Icon, type IconLike } from '../Icon'
 import { Tabs } from '../Navigation'
 import { Text } from '../Text'
-import { shadow, useKiln } from '../theme'
+import { shadow, usePoet } from '../theme'
 import { ExportMenu } from '../data/ExportMenu'
 import { Sparkline } from './Charts'
 
@@ -28,7 +28,7 @@ export interface StatCardProps {
 
 /** KPI tile with tinted left accent, delta chip and sparkline — same as web. */
 export function StatCard({ label, value, sub, icon, tone = 'brand', delta, deltaLabel = 'vs last period', goodWhen = 'up', trend, onPress }: StatCardProps) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const tc = useToneColors()(TONE[tone])
   const up = (delta ?? 0) >= 0
   const good = delta == null || delta === 0 ? null : up === (goodWhen === 'up')
@@ -104,7 +104,7 @@ export interface ChartCardProps<T> {
 }
 
 export function ChartCard<T>({ title, description, ranges, range, onRangeChange, children, data, columns, exportOptions, action }: ChartCardProps<T>) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const [view, setView] = useState<'chart' | 'table'>('chart')
   const canTable = !!(data && columns)
   return (

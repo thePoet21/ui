@@ -4,20 +4,61 @@
     {
       "name": "starter",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "-w", "@kiln/starter", "--", "--port", "5173", "--strictPort"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@thepoet21/starter",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
       "port": 5173
     },
     {
       "name": "showcase",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "-w", "@kiln/showcase", "--", "--port", "5174", "--strictPort"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@thepoet21/showcase",
+        "--",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
       "port": 5174
     },
     {
       "name": "mobile-web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "web", "-w", "@kiln/mobile", "--", "--port", "8081"],
+      "runtimeArgs": [
+        "run",
+        "web",
+        "-w",
+        "@thepoet21/mobile",
+        "--",
+        "--port",
+        "8081"
+      ],
       "port": 8081
+    },
+    {
+      "name": "website",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@thepoet21/website",
+        "--",
+        "--port",
+        "5176",
+        "--strictPort"
+      ],
+      "port": 5176
     }
   ]
 }

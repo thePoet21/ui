@@ -253,7 +253,7 @@ export function DataTable<T>({
       )}
 
       {selectable && selected.size > 0 && (
-        <div className="flex flex-wrap items-center gap-3 border-b border-line bg-primary/6 px-4 py-2.5 text-sm animate-kiln-fade">
+        <div className="flex flex-wrap items-center gap-3 border-b border-line bg-primary/6 px-4 py-2.5 text-sm animate-poet-fade">
           <span className="font-semibold text-fg">{selected.size} selected</span>
           <button type="button" onClick={clear} className="text-xs font-semibold text-primary-ink hover:underline">
             Clear
@@ -262,7 +262,7 @@ export function DataTable<T>({
         </div>
       )}
 
-      <div className={cn('kiln-scroll overflow-x-auto', stickyHeader && 'max-h-[70vh] overflow-y-auto')}>
+      <div className={cn('poet-scroll overflow-x-auto', stickyHeader && 'max-h-[70vh] overflow-y-auto')}>
         <table className="w-full border-collapse text-sm">
           <thead className={cn('bg-subtle/70 text-left', stickyHeader && 'sticky top-0 z-10 backdrop-blur')}>
             <tr>
@@ -303,7 +303,7 @@ export function DataTable<T>({
                       <button
                         type="button"
                         onClick={() => toggleSort(c.key)}
-                        className={cn('kiln-focus -mx-1 inline-flex items-center gap-1 rounded px-1 uppercase hover:text-fg', active && 'text-fg', c.align === 'right' && 'flex-row-reverse')}
+                        className={cn('poet-focus -mx-1 inline-flex items-center gap-1 rounded px-1 uppercase hover:text-fg', active && 'text-fg', c.align === 'right' && 'flex-row-reverse')}
                       >
                         {c.header}
                         {active ? sort!.dir === 'asc' ? <ArrowUp size={12} /> : <ArrowDown size={12} /> : <ChevronsUpDown size={12} className="opacity-40" />}

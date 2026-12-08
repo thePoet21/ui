@@ -32,7 +32,7 @@ export function Tooltip({ content, children, side = 'top', className }: TooltipP
 export function InfoTip({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <Tooltip content={children} side="bottom" className={className}>
-      <button type="button" aria-label="More information" className="kiln-focus grid size-5 place-items-center rounded-full text-current opacity-50 transition hover:opacity-100">
+      <button type="button" aria-label="More information" className="poet-focus grid size-5 place-items-center rounded-full text-current opacity-50 transition hover:opacity-100">
         <InfoIcon size={14} />
       </button>
     </Tooltip>

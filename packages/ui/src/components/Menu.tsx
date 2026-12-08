@@ -15,7 +15,7 @@ import { createPortal } from 'react-dom'
 import { cn } from '../lib/cn'
 import { useEscape, useStableId } from '../lib/hooks'
 import { CheckIcon, ChevronRight, Dot } from '../icons'
-import { KLink } from '../theme/KilnProvider'
+import { KLink } from '../theme/PoetProvider'
 import { renderIcon, type IconLike } from './Button'
 
 /* ------------------------------------------------------------------ */
@@ -97,8 +97,8 @@ export interface MenuRadioGroup<V extends string = string> {
 export type MenuEntry = MenuItem | MenuCheckbox | MenuRadioGroup | 'divider' | { heading: ReactNode }
 
 const ITEM =
-  'flex w-full items-center gap-2.5 rounded-[calc(var(--kiln-radius-box)-2px)] px-2.5 py-2 text-left outline-none transition'
-const PANEL = 'kiln-scroll z-[60] overflow-y-auto rounded-box border border-line bg-surface p-1 text-sm text-fg shadow-xl shadow-black/10 animate-kiln-pop'
+  'flex w-full items-center gap-2.5 rounded-[calc(var(--poet-radius-box)-2px)] px-2.5 py-2 text-left outline-none transition'
+const PANEL = 'poet-scroll z-[60] overflow-y-auto rounded-box border border-line bg-surface p-1 text-sm text-fg shadow-xl shadow-black/10 animate-poet-pop'
 
 interface PanelProps {
   entries: MenuEntry[]
@@ -163,7 +163,7 @@ function MenuPanel({ entries, menuId, close, back, width, className, style, pane
   }
 
   return (
-    <div ref={ref} style={style} role="menu" data-kiln-menu={menuId} onKeyDown={onKeyDown} className={cn(PANEL, width, className)}>
+    <div ref={ref} style={style} role="menu" data-poet-menu={menuId} onKeyDown={onKeyDown} className={cn(PANEL, width, className)}>
       {entries.map((it, i) => {
         if (it === 'divider') return <div key={i} role="separator" className="my-1 h-px bg-line" />
         if ('heading' in it) return <p key={i} className="px-2.5 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted">{it.heading}</p>
@@ -359,7 +359,7 @@ export function Menu({ trigger, items, align = 'end', className, children, width
     if (!open) return
     const onDown = (e: PointerEvent) => {
       const t = e.target as Element
-      if (anchor.current?.contains(t) || t.closest?.(`[data-kiln-menu="${menuId}"]`) || panel.current?.contains(t)) return
+      if (anchor.current?.contains(t) || t.closest?.(`[data-poet-menu="${menuId}"]`) || panel.current?.contains(t)) return
       close()
     }
     document.addEventListener('pointerdown', onDown)
@@ -386,7 +386,7 @@ export function Menu({ trigger, items, align = 'end', className, children, width
       {open &&
         createPortal(
           children ? (
-            <div ref={panel} style={style} role="dialog" data-kiln-menu={menuId} className={cn(PANEL, width, className)}>
+            <div ref={panel} style={style} role="dialog" data-poet-menu={menuId} className={cn(PANEL, width, className)}>
               {children}
             </div>
           ) : (

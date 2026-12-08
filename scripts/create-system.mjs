@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Scaffold a new system from the starter:
- *   npm run new-system -- hr-portal --name "HR Portal" --preset marketplace --currency MWK
+ *   npm run new-system -- hr-portal --name "HR Portal" --preset forest --currency MWK
  *
- * Creates systems/<slug>/ (a workspace package that uses @kiln/ui), then run `npm install`.
+ * Creates systems/<slug>/ (a workspace package that uses @thepoet21/ui), then run `npm install`.
  */
 import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -18,11 +18,11 @@ const flag = (name, fallback) => {
 }
 
 if (!slug || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
-  console.error('Usage: npm run new-system -- <slug> [--name "Display Name"] [--preset default|pbm|marketplace|midnight|ember] [--currency MWK] [--port 5180]')
+  console.error('Usage: npm run new-system -- <slug> [--name "Display Name"] [--preset default|corporate|forest|midnight|ember] [--currency MWK] [--port 5180]')
   process.exit(1)
 }
 
-const presetsAllowed = ['default', 'pbm', 'marketplace', 'midnight', 'ember']
+const presetsAllowed = ['default', 'corporate', 'forest', 'midnight', 'ember']
 const preset = flag('preset', 'default')
 if (!presetsAllowed.includes(preset)) {
   console.error(`Unknown preset "${preset}". Use one of: ${presetsAllowed.join(', ')}`)

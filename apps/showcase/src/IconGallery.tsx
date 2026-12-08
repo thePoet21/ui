@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Card, EmptyState, Icon, Input, Tabs, listIcons, toast, useKiln, type IconTheme } from '@kiln/ui'
+import { Card, EmptyState, Icon, Input, Tabs, listIcons, toast, usePoet, type IconTheme } from '@thepoet21/ui'
 
-/** Browse the Kiln icon set; click an icon to copy its name. */
+/** Browse the Poet icon set; click an icon to copy its name. */
 export function IconGallery() {
-  const { theme, setTheme } = useKiln()
+  const { theme, setTheme } = usePoet()
   const [q, setQ] = useState('')
   const all = useMemo(() => listIcons(), [])
   const groups = useMemo(() => {
@@ -49,7 +49,7 @@ export function IconGallery() {
                     () => toast.info(i.name),
                   )
                 }
-                className="kiln-focus flex flex-col items-center gap-2 rounded-box border border-line px-2 py-3 text-fg transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary-ink"
+                className="poet-focus flex flex-col items-center gap-2 rounded-box border border-line px-2 py-3 text-fg transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary-ink"
               >
                 <Icon name={i.name} size={26} />
                 <span className="w-full truncate text-center text-[11px] text-muted">{i.name}</span>

@@ -1,10 +1,10 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { FlatList, Pressable, View } from 'react-native'
-import { alpha } from '@kiln/core'
+import { alpha } from '@thepoet21/core'
 import { Button } from '../Button'
 import { Icon, renderIcon, type IconLike } from '../Icon'
 import { Text } from '../Text'
-import { useKiln } from '../theme'
+import { usePoet } from '../theme'
 import { Sheet } from '../overlay/Sheet'
 import { Input, useField, useFieldBox } from './Field'
 
@@ -57,7 +57,7 @@ export const Select = SelectMenu
 
 function Picker<V extends string | number>(props: SelectProps<V>) {
   const { options, placeholder = 'Select…', searchPlaceholder = 'Search…', disabled, title, searchable, onCreate, clearable, emptyText = 'No matches' } = props
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   const f = useField()
   const [open, setOpen] = useState(false)

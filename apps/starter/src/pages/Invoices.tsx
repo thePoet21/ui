@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, DataTable, DateRangePicker, Page, PageHeader, SelectMenu, StatusBadge, type DateRange, Tabs, confirm, statusMeta, toast, type Column } from '@kiln/ui'
+import { Button, DataTable, DateRangePicker, Page, PageHeader, SelectMenu, StatusBadge, type DateRange, Tabs, confirm, statusMeta, toast, type Column } from '@thepoet21/ui'
 import { departments, invoiceStore, useInvoices, type Invoice } from '../data/mock'
 import { date, exportDefaults, money } from '../lib/money'
 import { CreateInvoiceModal, EditInvoiceDrawer } from './InvoiceForm'

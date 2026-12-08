@@ -139,7 +139,7 @@ export function Combobox<V extends string | number>(props: ComboboxProps<V>): Re
         aria-describedby={f?.describedBy}
         onClick={() => (open ? close() : openList())}
         onKeyDown={onTriggerKey}
-        className={cn('kiln-field flex items-center gap-2 text-left', props.multiple && selected.length && '!py-1.5', className)}
+        className={cn('poet-field flex items-center gap-2 text-left', props.multiple && selected.length && '!py-1.5', className)}
       >
         <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
           {!selected.length && <span className="truncate text-muted/80">{placeholder}</span>}
@@ -187,7 +187,7 @@ export function Combobox<V extends string | number>(props: ComboboxProps<V>): Re
       </button>
       {open &&
         createPortal(
-          <div ref={panel} style={style} className="kiln-scroll z-[60] overflow-y-auto rounded-box border border-line bg-surface text-sm text-fg shadow-xl shadow-black/10 animate-kiln-pop">
+          <div ref={panel} style={style} className="poet-scroll z-[60] overflow-y-auto rounded-box border border-line bg-surface text-sm text-fg shadow-xl shadow-black/10 animate-poet-pop">
             {searchable && (
               <div className="flex items-center gap-2 border-b border-line px-3">
                 <SearchIcon size={14} className="text-muted" />
@@ -208,7 +208,7 @@ export function Combobox<V extends string | number>(props: ComboboxProps<V>): Re
                 />
               </div>
             )}
-            <ul id={listId} role="listbox" aria-multiselectable={props.multiple || undefined} className="kiln-scroll max-h-64 overflow-y-auto p-1">
+            <ul id={listId} role="listbox" aria-multiselectable={props.multiple || undefined} className="poet-scroll max-h-64 overflow-y-auto p-1">
               {filtered.map((o, i) => {
                 const isSel = selected.includes(o.value)
                 return (
@@ -225,7 +225,7 @@ export function Combobox<V extends string | number>(props: ComboboxProps<V>): Re
                       if (el && i === active) el.scrollIntoView({ block: 'nearest' })
                     }}
                     className={cn(
-                      'flex cursor-pointer items-center gap-2.5 rounded-[calc(var(--kiln-radius-box)-2px)] px-2.5 py-2',
+                      'flex cursor-pointer items-center gap-2.5 rounded-[calc(var(--poet-radius-box)-2px)] px-2.5 py-2',
                       i === active && 'bg-subtle',
                       o.disabled && 'cursor-not-allowed opacity-50',
                     )}

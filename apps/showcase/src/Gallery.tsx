@@ -54,7 +54,7 @@ import {
   toast,
   useForm,
   type Column,
-} from '@kiln/ui'
+} from '@thepoet21/ui'
 import { IconGallery } from './IconGallery'
 import { Dropdowns } from './Dropdowns'
 
@@ -116,14 +116,14 @@ export function Gallery() {
 
   return (
     <div className="space-y-12">
-      <PageHeader icon="bag" title="Kiln UI" subtitle="Every component in the pack, themed live. Switch presets in the top bar." breadcrumbs={[{ label: 'Docs', href: '#' }, { label: 'Showcase' }]}>
+      <PageHeader icon="bag" title="thePoet21 UI" subtitle="Every component in the pack, themed live. Switch presets in the top bar." breadcrumbs={[{ label: 'Docs', href: '#' }, { label: 'Showcase' }]}>
         <Button variant="outline" icon="download" onClick={() => toast.info('Buttons in the banner use their on-brand look automatically')}>
           Outline
         </Button>
         <Button icon="plus">Primary</Button>
       </PageHeader>
 
-      <Block id="icons" title="Icons" description="The Kiln set: roles and modules for HR, finance, stock, fleet, projects, health, education, bookings, hospitality and church. Style, weight and fill follow the theme; systems add their own with registerIcons().">
+      <Block id="icons" title="Icons" description="The Poet set: roles and modules for HR, finance, stock, fleet, projects, health, education, bookings, hospitality and church. Style, weight and fill follow the theme; systems add their own with registerIcons().">
         <IconGallery />
       </Block>
 
@@ -445,7 +445,7 @@ export function Gallery() {
             </Button>
           )}
           rowActions={() => [{ label: 'Edit', icon: 'edit' }, 'divider', { label: 'Delete', icon: 'trash', danger: true }]}
-          exportable={{ filename: 'stock-register', title: 'Stock register', subtitle: 'All stores', currency: 'MWK', footerText: 'Kiln UI showcase' }}
+          exportable={{ filename: 'stock-register', title: 'Stock register', subtitle: 'All stores', currency: 'MWK', footerText: 'thePoet21 UI showcase' }}
         />
       </Block>
 

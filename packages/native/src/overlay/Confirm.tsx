@@ -3,7 +3,7 @@ import { TextInput, View } from 'react-native'
 import { IconTile } from '../Badge'
 import { Button } from '../Button'
 import { Text } from '../Text'
-import { controlHeight, useKiln } from '../theme'
+import { controlHeight, usePoet } from '../theme'
 import { Modal } from './Sheet'
 
 export interface ConfirmOptions {
@@ -40,10 +40,10 @@ const subscribe = (l: () => void) => {
   }
 }
 
-/** Mounted once by KilnProvider. */
+/** Mounted once by PoetProvider. */
 export function ConfirmHost() {
   const current = useSyncExternalStore(subscribe, () => pending, () => null)
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const [busy, setBusy] = useState(false)
   const [typed, setTyped] = useState('')
   const settle = (ok: boolean) => {

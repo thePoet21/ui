@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
 import { fmt } from '../lib/format'
-import { statusMeta } from '@kiln/core'
+import { statusMeta } from '@thepoet21/core'
 import { Icon } from '../icons/Icon'
 import type { Tone } from './Feedback'
 
@@ -50,9 +50,9 @@ export function Badge({ tone = 'neutral', variant = 'soft', icon, dot, children,
 }
 
 /* ------------------------------------------------------------------ */
-/* Status registry lives in @kiln/core so web and native share it.      */
+/* Status registry lives in @thepoet21/core so web and native share it.      */
 
-export { registerStatuses, statusMeta, type StatusDef } from '@kiln/core'
+export { registerStatuses, statusMeta, type StatusDef } from '@thepoet21/core'
 
 export function StatusBadge({ status, label, className, size }: { status: string; label?: string; className?: string; size?: 'sm' | 'md' }) {
   const m = statusMeta(status)

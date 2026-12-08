@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useToneColors } from '../Badge'
 import { Icon } from '../Icon'
 import { Text } from '../Text'
-import { shadow, useKiln } from '../theme'
+import { shadow, usePoet } from '../theme'
 
 export type ToastTone = 'success' | 'error' | 'warning' | 'info'
 interface ToastItem {
@@ -55,7 +55,7 @@ const TONE = { success: 'success', error: 'danger', warning: 'warning', info: 'i
 const ICON = { success: 'success', error: 'error', warning: 'warning', info: 'info' } as const
 
 function ToastCard({ item }: { item: ToastItem }) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const tc = useToneColors()(TONE[item.tone])
   const a = useRef(new Animated.Value(0)).current
   useEffect(() => {
@@ -95,7 +95,7 @@ function ToastCard({ item }: { item: ToastItem }) {
   )
 }
 
-/** Mounted once by KilnProvider. */
+/** Mounted once by PoetProvider. */
 export function ToastHost() {
   const list = useSyncExternalStore(subscribe, snap, snap)
   const insets = useSafeAreaInsets()

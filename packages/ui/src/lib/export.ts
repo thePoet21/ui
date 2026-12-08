@@ -1,7 +1,7 @@
 /**
  * Excel (.xlsx) and PDF export for web.
  *
- * Excel comes from the shared writer in @kiln/core, so web and native produce
+ * Excel comes from the shared writer in @thepoet21/core, so web and native produce
  * the same workbook. PDFs use jsPDF here (lazy-loaded); native renders the same
  * layout through the platform print engine.
  * Install for PDF:  npm i jspdf jspdf-autotable
@@ -16,13 +16,13 @@ import {
   type DocumentPdfOptions,
   type ExportColumn,
   type ExportOptions,
-} from '@kiln/core'
+} from '@thepoet21/core'
 
-export type { ExportColumn, ExportFormat, ExportOptions, DocumentPdfOptions } from '@kiln/core'
+export type { ExportColumn, ExportFormat, ExportOptions, DocumentPdfOptions } from '@thepoet21/core'
 
 function brandHex(fallback = '#4f46e5') {
   if (typeof document === 'undefined') return fallback
-  const v = getComputedStyle(document.documentElement).getPropertyValue('--kiln-primary').trim()
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--poet-primary').trim()
   return /^#([0-9a-f]{6})$/i.test(v) ? v : /^#([0-9a-f]{3})$/i.test(v) ? '#' + v.slice(1).split('').map((c) => c + c).join('') : fallback
 }
 

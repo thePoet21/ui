@@ -13,7 +13,7 @@ import {
   fmt,
   toast,
   type DateRange,
-} from '@kiln/ui'
+} from '@thepoet21/ui'
 
 /** Every dropdown in the pack, side by side. */
 export function Dropdowns() {

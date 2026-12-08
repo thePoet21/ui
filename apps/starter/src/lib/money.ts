@@ -1,4 +1,4 @@
-import { fmt } from '@kiln/core'
+import { fmt } from '@thepoet21/core'
 import { system } from '../system.config'
 
 export const money = (n: number) => fmt.money(n, system.currency, system.locale)

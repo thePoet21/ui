@@ -1,4 +1,4 @@
-// @kiln/core — the platform-free half of Kiln UI.
+// @thepoet21/core — the platform-free half of thePoet21 UI.
 export * from './theme'
 export * from './glyphs'
 export { fmt } from './format'

@@ -1,18 +1,18 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ActivityIndicator, Animated, Pressable, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native'
-import { alpha, type Tone } from '@kiln/core'
+import { alpha, type Tone } from '@thepoet21/core'
 import { IconTile, useToneColors } from './Badge'
 import { Icon, type IconLike } from './Icon'
 import { Text } from './Text'
-import { useKiln } from './theme'
+import { usePoet } from './theme'
 
 export function Spinner({ size = 'small', color }: { size?: 'small' | 'large'; color?: string }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   return <ActivityIndicator size={size} color={color ?? t.color.primary} />
 }
 
 export function Skeleton({ width = '100%', height = 14, radius, style }: { width?: DimensionValue; height?: number; radius?: number; style?: StyleProp<ViewStyle> }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const o = useRef(new Animated.Value(0.5)).current
   useEffect(() => {
     const loop = Animated.loop(Animated.sequence([Animated.timing(o, { toValue: 1, duration: 700, useNativeDriver: true }), Animated.timing(o, { toValue: 0.5, duration: 700, useNativeDriver: true })]))
@@ -35,7 +35,7 @@ export function SkeletonText({ lines = 3 }: { lines?: number }) {
 const ALERT_ICON: Record<Tone, string> = { info: 'info', success: 'success', warning: 'warning', danger: 'error', neutral: 'info', primary: 'info' }
 
 export function Alert({ tone = 'info', title, children, action, onDismiss, style }: { tone?: Tone; title?: ReactNode; children?: ReactNode; action?: ReactNode; onDismiss?: () => void; style?: StyleProp<ViewStyle> }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const tc = useToneColors()(tone)
   return (
     <View accessibilityRole={tone === 'danger' ? 'alert' : undefined} style={[{ flexDirection: 'row', gap: 10, padding: 14, borderRadius: t.radius.card, borderWidth: 1, borderColor: alpha(tc.fill, 0.3), backgroundColor: tc.soft }, style]}>
@@ -73,10 +73,12 @@ export interface ProgressProps {
   label?: ReactNode
   showValue?: boolean
   size?: 'sm' | 'md'
+  /** Name for screen readers when `label` is missing or is not plain text. */
+  accessibilityLabel?: string
 }
 
-export function Progress({ value, max = 100, tone = 'primary', thresholds, label, showValue, size = 'md' }: ProgressProps) {
-  const { tokens: t } = useKiln()
+export function Progress({ value, max = 100, tone = 'primary', thresholds, label, showValue, size = 'md', accessibilityLabel }: ProgressProps) {
+  const { tokens: t } = usePoet()
   const pct = Math.max(0, Math.min(100, (value / max) * 100))
   const tn: Tone = thresholds ? (pct >= thresholds.good ? 'success' : pct >= thresholds.warn ? 'warning' : 'danger') : tone
   const tc = useToneColors()(tn)
@@ -85,7 +87,7 @@ export function Progress({ value, max = 100, tone = 'primary', thresholds, label
     Animated.timing(w, { toValue: pct, duration: 500, useNativeDriver: false }).start()
   }, [pct, w])
   return (
-    <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(pct) }}>
+    <View accessible accessibilityLabel={accessibilityLabel ?? (typeof label === 'string' ? label : 'Progress')} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(pct) }}>
       {(label || showValue) && (
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 }}>
           <Text variant="caption" weight="medium">{label}</Text>

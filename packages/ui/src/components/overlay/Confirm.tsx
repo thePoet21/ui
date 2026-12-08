@@ -40,7 +40,7 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l)
 }
 
-/** Mounted once by KilnProvider. */
+/** Mounted once by PoetProvider. */
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const current = useSyncExternalStore(subscribe, () => pending, () => null)
   const [busy, setBusy] = useState(false)
@@ -103,7 +103,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                   <span className="text-muted">
                     Type <b className="font-mono text-fg">{current.typeToConfirm}</b> to confirm
                   </span>
-                  <input autoFocus data-autofocus value={typed} onChange={(e) => setTyped(e.target.value)} className="kiln-field mt-1.5" />
+                  <input autoFocus data-autofocus value={typed} onChange={(e) => setTyped(e.target.value)} className="poet-field mt-1.5" />
                 </label>
               )}
             </div>

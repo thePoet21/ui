@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from 'react'
 import { useMediaQuery } from '../lib/hooks'
-import { presets, themeToVars, type KilnTheme } from './theme'
+import { presets, themeToVars, type PoetTheme } from './theme'
 import { ToastViewport, ToastProvider } from '../components/overlay/Toast'
 import { ConfirmProvider } from '../components/overlay/Confirm'
 
@@ -20,31 +20,31 @@ export type LinkComponent = ComponentType<AnchorHTMLAttributes<HTMLAnchorElement
 
 const DefaultLink: LinkComponent = (props) => <a {...props} />
 
-interface KilnContextValue {
-  theme: KilnTheme
-  setTheme: (next: KilnTheme | ((t: KilnTheme) => KilnTheme)) => void
+interface PoetContextValue {
+  theme: PoetTheme
+  setTheme: (next: PoetTheme | ((t: PoetTheme) => PoetTheme)) => void
   isDark: boolean
   Link: LinkComponent
   /** Path used to highlight the active nav item (pass your router's location). */
   currentPath: string
 }
 
-const KilnContext = createContext<KilnContextValue | null>(null)
+const PoetContext = createContext<PoetContextValue | null>(null)
 
-export function useKiln() {
-  const ctx = useContext(KilnContext)
-  if (!ctx) throw new Error('Kiln components must be rendered inside <KilnProvider>.')
+export function usePoet() {
+  const ctx = useContext(PoetContext)
+  if (!ctx) throw new Error('Poet components must be rendered inside <PoetProvider>.')
   return ctx
 }
 
 /** Safe variant for components that work without a provider (falls back to defaults). */
-export function useKilnOptional() {
-  return useContext(KilnContext)
+export function usePoetOptional() {
+  return useContext(PoetContext)
 }
 
-export interface KilnProviderProps {
+export interface PoetProviderProps {
   children: ReactNode
-  theme?: KilnTheme
+  theme?: PoetTheme
   /** Link adapter for your router. Defaults to a plain <a>. */
   linkComponent?: LinkComponent
   /** Current pathname, for active nav highlighting. Defaults to window.location.pathname. */
@@ -53,11 +53,11 @@ export interface KilnProviderProps {
   storageKey?: string
 }
 
-function readStored(key?: string): Partial<KilnTheme> | null {
+function readStored(key?: string): Partial<PoetTheme> | null {
   if (!key) return null
   try {
     const raw = localStorage.getItem(key)
-    return raw ? (JSON.parse(raw) as Partial<KilnTheme>) : null
+    return raw ? (JSON.parse(raw) as Partial<PoetTheme>) : null
   } catch {
     return null
   }
@@ -69,8 +69,8 @@ const useIso = typeof window !== 'undefined' ? useLayoutEffect : useEffect
  * Root provider: applies the theme as CSS variables on <html>, toggles dark mode,
  * and mounts the toast + confirm services. Wrap your app once.
  */
-export function KilnProvider({ children, theme: initial = presets.default, linkComponent, currentPath, storageKey }: KilnProviderProps) {
-  const [theme, setThemeState] = useState<KilnTheme>(() => ({ ...initial, ...readStored(storageKey) }))
+export function PoetProvider({ children, theme: initial = presets.default, linkComponent, currentPath, storageKey }: PoetProviderProps) {
+  const [theme, setThemeState] = useState<PoetTheme>(() => ({ ...initial, ...readStored(storageKey) }))
 
   // If the system passes a different base theme (e.g. hot-reloaded config), adopt it.
   // Compared by value so an inline `theme={{...}}` object doesn't reset on every render.
@@ -82,7 +82,7 @@ export function KilnProvider({ children, theme: initial = presets.default, linkC
   }
 
   const setTheme = useCallback(
-    (next: KilnTheme | ((t: KilnTheme) => KilnTheme)) => {
+    (next: PoetTheme | ((t: PoetTheme) => PoetTheme)) => {
       setThemeState((prev) => {
         const value = typeof next === 'function' ? next(prev) : next
         if (storageKey) {
@@ -108,9 +108,9 @@ export function KilnProvider({ children, theme: initial = presets.default, linkC
     const applied = Object.keys(vars)
     for (const [k, val] of Object.entries(vars)) root.style.setProperty(k, val)
     root.classList.toggle('dark', isDark)
-    root.dataset.kilnSidebar = theme.sidebar ?? 'light'
-    root.dataset.kilnDensity = theme.density ?? 'comfortable'
-    root.dataset.kilnIcons = theme.icons?.style ?? 'duotone'
+    root.dataset.poetSidebar = theme.sidebar ?? 'light'
+    root.dataset.poetDensity = theme.density ?? 'comfortable'
+    root.dataset.poetIcons = theme.icons?.style ?? 'duotone'
     return () => {
       for (const k of applied) root.style.removeProperty(k)
     }
@@ -124,26 +124,26 @@ export function KilnProvider({ children, theme: initial = presets.default, linkC
     return () => window.removeEventListener('popstate', on)
   }, [currentPath])
 
-  const value = useMemo<KilnContextValue>(
+  const value = useMemo<PoetContextValue>(
     () => ({ theme, setTheme, isDark, Link: linkComponent ?? DefaultLink, currentPath: currentPath ?? path }),
     [theme, setTheme, isDark, linkComponent, currentPath, path],
   )
 
   return (
-    <KilnContext.Provider value={value}>
+    <PoetContext.Provider value={value}>
       <ToastProvider>
         <ConfirmProvider>
           {children}
           <ToastViewport />
         </ConfirmProvider>
       </ToastProvider>
-    </KilnContext.Provider>
+    </PoetContext.Provider>
   )
 }
 
 /** Renders the configured router link (or <a>). */
 export function KLink(props: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
-  const ctx = useKilnOptional()
+  const ctx = usePoetOptional()
   const L = ctx?.Link ?? DefaultLink
   return <L {...props} />
 }

@@ -43,7 +43,7 @@ export function Modal({ open, onClose, title, description, icon, children, foote
   return createPortal(
     <div className={cn('fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4', !open && 'pointer-events-none')}>
       <div
-        className={cn('absolute inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity duration-150', open ? 'opacity-100 animate-kiln-fade' : 'opacity-0')}
+        className={cn('absolute inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity duration-150', open ? 'opacity-100 animate-poet-fade' : 'opacity-0')}
         onClick={() => dismissible && onClose()}
         aria-hidden
       />
@@ -57,7 +57,7 @@ export function Modal({ open, onClose, title, description, icon, children, foote
         className={cn(
           'relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-card border border-line bg-surface text-fg shadow-2xl outline-none sm:rounded-card',
           'transition duration-150',
-          open ? 'animate-kiln-pop opacity-100' : 'translate-y-2 opacity-0',
+          open ? 'animate-poet-pop opacity-100' : 'translate-y-2 opacity-0',
           SIZES[size],
           className,
         )}
@@ -82,13 +82,13 @@ export function Modal({ open, onClose, title, description, icon, children, foote
                 {description && <p id={descId} className="mt-0.5 text-sm text-muted">{description}</p>}
               </div>
               {dismissible && (
-                <button type="button" onClick={onClose} aria-label="Close" className="kiln-focus -mr-1 grid size-8 shrink-0 place-items-center rounded-ctl text-muted hover:bg-subtle hover:text-fg">
+                <button type="button" onClick={onClose} aria-label="Close" className="poet-focus -mr-1 grid size-8 shrink-0 place-items-center rounded-ctl text-muted hover:bg-subtle hover:text-fg">
                   <XIcon size={18} />
                 </button>
               )}
             </div>
           )}
-          <div className={cn('kiln-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5', bodyClassName)}>{children}</div>
+          <div className={cn('poet-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5', bodyClassName)}>{children}</div>
           {footer && <div className="flex flex-col-reverse gap-2 border-t border-line bg-subtle/50 px-5 py-3.5 sm:flex-row sm:justify-end">{footer}</div>}
         </Body>
       </div>
@@ -116,7 +116,7 @@ export function Drawer({ open, onClose, title, description, icon, children, foot
   const Body = (onSubmit ? 'form' : 'div') as 'form'
   return createPortal(
     <div className={cn('fixed inset-0 z-50 flex', side === 'right' ? 'justify-end' : 'justify-start', !open && 'pointer-events-none')}>
-      <div className={cn('absolute inset-0 bg-black/40 transition-opacity duration-200', open ? 'opacity-100 animate-kiln-fade' : 'opacity-0')} onClick={() => dismissible && onClose()} aria-hidden />
+      <div className={cn('absolute inset-0 bg-black/40 transition-opacity duration-200', open ? 'opacity-100 animate-poet-fade' : 'opacity-0')} onClick={() => dismissible && onClose()} aria-hidden />
       <div
         ref={panel}
         role="dialog"
@@ -126,7 +126,7 @@ export function Drawer({ open, onClose, title, description, icon, children, foot
         className={cn(
           'relative flex h-full w-full flex-col border-line bg-surface text-fg shadow-2xl outline-none transition-transform duration-200',
           side === 'right' ? 'border-l' : 'border-r',
-          open ? (side === 'right' ? 'translate-x-0 animate-kiln-slide-left' : 'translate-x-0') : side === 'right' ? 'translate-x-full' : '-translate-x-full',
+          open ? (side === 'right' ? 'translate-x-0 animate-poet-slide-left' : 'translate-x-0') : side === 'right' ? 'translate-x-full' : '-translate-x-full',
           WIDTHS[width],
           className,
         )}
@@ -149,11 +149,11 @@ export function Drawer({ open, onClose, title, description, icon, children, foot
               {title && <h2 id={titleId} className="font-display text-lg font-semibold leading-tight">{title}</h2>}
               {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
             </div>
-            <button type="button" onClick={onClose} aria-label="Close" className="kiln-focus -mr-1 grid size-8 shrink-0 place-items-center rounded-ctl text-muted hover:bg-subtle hover:text-fg">
+            <button type="button" onClick={onClose} aria-label="Close" className="poet-focus -mr-1 grid size-8 shrink-0 place-items-center rounded-ctl text-muted hover:bg-subtle hover:text-fg">
               <XIcon size={18} />
             </button>
           </div>
-          <div className={cn('kiln-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5', bodyClassName)}>{children}</div>
+          <div className={cn('poet-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5', bodyClassName)}>{children}</div>
           {footer && <div className="flex justify-end gap-2 border-t border-line bg-subtle/50 px-5 py-3.5">{footer}</div>}
         </Body>
       </div>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { AreaChart, BarList, KLink, Button, ChartCard, DonutChart, Page, PageHeader, Section, StatCard, StatGrid, StatusBadge, Timeline } from '@kiln/ui'
+import { AreaChart, BarList, KLink, Button, ChartCard, DonutChart, Page, PageHeader, Section, StatCard, StatGrid, StatusBadge, Timeline } from '@thepoet21/ui'
 import { activity, byDepartment, monthlySeries, useInvoices } from '../data/mock'
 import { compactMoney, date, exportDefaults, money } from '../lib/money'
 import { useAuth } from '../lib/auth'

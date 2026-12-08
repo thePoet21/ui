@@ -1,5 +1,5 @@
 {
-  "name": "kiln-ui-workspace",
+  "name": "thepoet21-ui-workspace",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -8,15 +8,17 @@
     "systems/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @kiln/starter",
-    "dev:showcase": "npm run dev -w @kiln/showcase",
-    "build:ui": "npm run build -w @kiln/ui",
-    "build": "npm run build -w @kiln/core && npm run build -w @kiln/ui && npm run build -w @kiln/showcase && npm run build -w @kiln/starter",
+    "dev": "npm run dev -w @thepoet21/starter",
+    "dev:showcase": "npm run dev -w @thepoet21/showcase",
+    "build:ui": "npm run build -w @thepoet21/ui",
+    "build": "npm run build -w @thepoet21/core && npm run build -w @thepoet21/ui && npm run build -w @thepoet21/showcase && npm run build -w @thepoet21/starter && npm run build -w @thepoet21/website",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "new-system": "node scripts/create-system.mjs",
-    "build:core": "npm run build -w @kiln/core",
-    "dev:mobile": "npm run web -w @kiln/mobile",
-    "mobile": "npm run start -w @kiln/mobile"
+    "build:core": "npm run build -w @thepoet21/core",
+    "dev:mobile": "npm run web -w @thepoet21/mobile",
+    "mobile": "npm run start -w @thepoet21/mobile",
+    "dev:website": "npm run dev -w @thepoet21/website",
+    "release": "npm run build:core && npm run build:ui && npm publish -w @thepoet21/core -w @thepoet21/ui -w @thepoet21/native"
   },
   "overrides": {
     "react": "19.3.0",

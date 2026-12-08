@@ -1,13 +1,13 @@
 import { useSyncExternalStore, type SVGProps } from 'react'
-import { getGlyph, iconStore, type IconName } from '@kiln/core'
+import { getGlyph, iconStore, type IconName } from '@thepoet21/core'
 import { cn } from '../lib/cn'
 
 /**
- * Kiln icons render from the shared registry in @kiln/core, so a system can add
+ * Poet icons render from the shared registry in @thepoet21/core, so a system can add
  * its own glyphs or redraw any built-in one (registerIcons), on web and native
  * alike. Style (line / duotone / bold), weight and accent follow the theme.
  */
-export { registerIcons, hasIcon, listIcons, type IconName, type CustomGlyph } from '@kiln/core'
+export { registerIcons, hasIcon, listIcons, type IconName, type CustomGlyph } from '@thepoet21/core'
 
 const warned = new Set<string>()
 
@@ -25,7 +25,7 @@ export function Icon({ name, size = 20, title, className, ...rest }: IconProps) 
   if (!g) {
     if (!warned.has(name)) {
       warned.add(name)
-      console.warn(`[kiln] Unknown icon "${name}". Register it with registerIcons().`)
+      console.warn(`[poet] Unknown icon "${name}". Register it with registerIcons().`)
     }
     return null
   }
@@ -38,7 +38,7 @@ export function Icon({ name, size = 20, title, className, ...rest }: IconProps) 
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={cn('kiln-icon shrink-0', className)}
+      className={cn('poet-icon shrink-0', className)}
       role={title ? 'img' : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}

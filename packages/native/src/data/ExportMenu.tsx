@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import type { DocumentPdfOptions, ExportColumn, ExportOptions } from '@kiln/core'
+import type { DocumentPdfOptions, ExportColumn, ExportOptions } from '@thepoet21/core'
 import { Button, IconButton, type ButtonProps } from '../Button'
 import { Menu } from '../overlay/Menu'
 import { toast } from '../overlay/Toast'
-import { useKiln, type KilnExporter } from '../theme'
+import { usePoet, type PoetExporter } from '../theme'
 
 export type ExportKind = 'xlsx' | 'pdf'
 
@@ -22,10 +22,10 @@ export interface ExportMenuProps<T> {
 
 /** Runs an export with the app's exporter, with toasts for success/failure. */
 export function useExport() {
-  const { exporter, tokens } = useKiln()
-  return async (kind: ExportKind | 'document', run: (ex: KilnExporter, brand: string) => Promise<void>) => {
+  const { exporter, tokens } = usePoet()
+  return async (kind: ExportKind | 'document', run: (ex: PoetExporter, brand: string) => Promise<void>) => {
     if (!exporter) {
-      toast.error({ title: 'Export not set up', description: "Pass exporter={kilnExporter} (from '@kiln/native/export') to KilnProvider." })
+      toast.error({ title: 'Export not set up', description: "Pass exporter={poetExporter} (from '@thepoet21/native/export') to PoetProvider." })
       return
     }
     try {

@@ -72,7 +72,7 @@ function ToastCard({ t }: { t: ToastItem }) {
   return (
     <div
       role={t.tone === 'error' ? 'alert' : 'status'}
-      className="pointer-events-auto flex w-full items-start gap-3 rounded-box border border-line bg-surface p-3.5 pr-2.5 text-sm shadow-lg shadow-black/10 animate-kiln-slide-up"
+      className="pointer-events-auto flex w-full items-start gap-3 rounded-box border border-line bg-surface p-3.5 pr-2.5 text-sm shadow-lg shadow-black/10 animate-poet-slide-up"
     >
       <span className={cn('mt-0.5 shrink-0', TONE[t.tone].cls)}>{TONE[t.tone].icon}</span>
       <div className="min-w-0 flex-1">
@@ -85,20 +85,20 @@ function ToastCard({ t }: { t: ToastItem }) {
               t.action!.onClick()
               toast.dismiss(t.id)
             }}
-            className="kiln-focus mt-2 rounded text-xs font-semibold text-primary-ink hover:underline"
+            className="poet-focus mt-2 rounded text-xs font-semibold text-primary-ink hover:underline"
           >
             {t.action.label}
           </button>
         )}
       </div>
-      <button type="button" aria-label="Dismiss" onClick={() => toast.dismiss(t.id)} className="kiln-focus grid h-7 w-7 shrink-0 place-items-center rounded-md text-muted hover:bg-subtle hover:text-fg">
+      <button type="button" aria-label="Dismiss" onClick={() => toast.dismiss(t.id)} className="poet-focus grid h-7 w-7 shrink-0 place-items-center rounded-md text-muted hover:bg-subtle hover:text-fg">
         <XIcon size={14} />
       </button>
     </div>
   )
 }
 
-/** Mounted once by KilnProvider. */
+/** Mounted once by PoetProvider. */
 export function ToastViewport() {
   const list = useSyncExternalStore(subscribe, snapshot, snapshot)
   if (typeof document === 'undefined') return null

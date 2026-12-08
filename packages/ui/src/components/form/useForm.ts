@@ -1,1 +1,1 @@
-export { useForm, rules, type Rules, type Validator } from '@kiln/core'
+export { useForm, rules, type Rules, type Validator } from '@thepoet21/core'

@@ -1,0 +1,26 @@
+name: Publish to npm
+
+# Runs when you publish a GitHub release (e.g. tag v0.1.0).
+# Needs a repository secret NPM_TOKEN (npmjs.com → Access Tokens → Granular, publish rights for @thepoet21).
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run build:core && npm run build:ui
+      - run: npm publish --provenance -w @thepoet21/core -w @thepoet21/ui -w @thepoet21/native
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

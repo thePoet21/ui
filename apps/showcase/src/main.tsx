@@ -1,6 +1,6 @@
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { AppShell, KilnProvider, Select, presets, type PresetName, Icon } from '@kiln/ui'
+import { AppShell, PoetProvider, Select, presets, type PresetName, Icon } from '@thepoet21/ui'
 import './index.css'
 import { Gallery } from './Gallery'
 
@@ -30,13 +30,13 @@ const nav = [
 function Root() {
   const [preset, setPreset] = useState<PresetName>('default')
   return (
-    <KilnProvider theme={presets[preset]}>
+    <PoetProvider theme={presets[preset]}>
       <AppShell
-        brand={{ name: 'Kiln UI', subtitle: 'Component pack' }}
+        brand={{ name: 'thePoet21 UI', subtitle: 'Component pack' }}
         nav={nav}
         sidebarSearch
         user={{ name: 'Demo User', role: 'Designer', email: 'demo@example.com' }}
-        notifications={[{ id: 1, title: 'Welcome to Kiln UI', body: 'Switch presets in the top bar.', unread: true, time: 'now' }]}
+        notifications={[{ id: 1, title: 'Welcome to thePoet21 UI', body: 'Switch presets in the top bar.', unread: true, time: 'now' }]}
         actions={
           <label className="flex items-center gap-2 text-sm text-muted">
             <Icon name="palette" className="hidden size-4 sm:block" aria-hidden />
@@ -53,7 +53,7 @@ function Root() {
       >
         <Gallery />
       </AppShell>
-    </KilnProvider>
+    </PoetProvider>
   )
 }
 

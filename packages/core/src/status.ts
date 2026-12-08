@@ -5,7 +5,7 @@ export type Tone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'i
 export interface StatusDef {
   tone: Tone
   label?: string
-  /** Icon name from the Kiln set (or one you registered). Defaults by tone. */
+  /** Icon name from the Poet set (or one you registered). Defaults by tone. */
   icon?: string
 }
 

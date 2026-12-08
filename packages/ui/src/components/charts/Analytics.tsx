@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { TrendDown, TrendUp } from '../../icons'
 import type { ExportColumn, ExportOptions } from '../../lib/export'
-import { KLink } from '../../theme/KilnProvider'
+import { KLink } from '../../theme/PoetProvider'
 import { renderIcon, type IconLike } from '../Button'
 import { Tabs } from '../Navigation'
 import { InfoTip } from '../Tooltip'
@@ -10,13 +10,13 @@ import { ExportMenu, type ExportKind } from '../data/ExportMenu'
 import { Sparkline } from './Charts'
 
 const TONES = {
-  brand: { card: 'from-primary/[0.09] to-transparent border-l-primary', icon: 'bg-primary/12 text-primary-ink', spark: 'var(--kiln-primary)' },
-  green: { card: 'from-success/[0.10] to-transparent border-l-success', icon: 'bg-success/12 text-success-ink', spark: 'var(--kiln-success)' },
-  amber: { card: 'from-warning/[0.12] to-transparent border-l-warning', icon: 'bg-warning/15 text-warning-ink', spark: 'var(--kiln-warning)' },
-  blue: { card: 'from-info/[0.10] to-transparent border-l-info', icon: 'bg-info/12 text-info-ink', spark: 'var(--kiln-info)' },
-  red: { card: 'from-danger/[0.09] to-transparent border-l-danger', icon: 'bg-danger/10 text-danger-ink', spark: 'var(--kiln-danger)' },
-  slate: { card: 'from-subtle to-transparent border-l-muted/50', icon: 'bg-subtle text-muted', spark: 'var(--kiln-muted)' },
-  plain: { card: 'border-l-line', icon: 'bg-primary/10 text-primary-ink', spark: 'var(--kiln-primary)' },
+  brand: { card: 'from-primary/[0.09] to-transparent border-l-primary', icon: 'bg-primary/12 text-primary-ink', spark: 'var(--poet-primary)' },
+  green: { card: 'from-success/[0.10] to-transparent border-l-success', icon: 'bg-success/12 text-success-ink', spark: 'var(--poet-success)' },
+  amber: { card: 'from-warning/[0.12] to-transparent border-l-warning', icon: 'bg-warning/15 text-warning-ink', spark: 'var(--poet-warning)' },
+  blue: { card: 'from-info/[0.10] to-transparent border-l-info', icon: 'bg-info/12 text-info-ink', spark: 'var(--poet-info)' },
+  red: { card: 'from-danger/[0.09] to-transparent border-l-danger', icon: 'bg-danger/10 text-danger-ink', spark: 'var(--poet-danger)' },
+  slate: { card: 'from-subtle to-transparent border-l-muted/50', icon: 'bg-subtle text-muted', spark: 'var(--poet-muted)' },
+  plain: { card: 'border-l-line', icon: 'bg-primary/10 text-primary-ink', spark: 'var(--poet-primary)' },
 } as const
 
 export type StatTone = keyof typeof TONES
@@ -154,7 +154,7 @@ export function ChartCard<T>({ title, description, info, action, ranges, range, 
         {view === 'chart' || !canTable ? (
           children
         ) : (
-          <div className="kiln-scroll max-h-80 overflow-auto rounded-box border border-line">
+          <div className="poet-scroll max-h-80 overflow-auto rounded-box border border-line">
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-subtle text-left">
                 <tr>

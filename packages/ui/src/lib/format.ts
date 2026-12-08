@@ -1,1 +1,1 @@
-export { fmt } from '@kiln/core'
+export { fmt } from '@thepoet21/core'

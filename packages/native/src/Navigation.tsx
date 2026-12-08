@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { Pressable, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native'
-import { alpha } from '@kiln/core'
+import { alpha } from '@thepoet21/core'
 import { renderIcon, type IconLike } from './Icon'
 import { Text } from './Text'
-import { font, useKiln } from './theme'
+import { font, usePoet } from './theme'
 
 export interface TabItem<T extends string = string> {
   value: T
@@ -15,7 +15,7 @@ export interface TabItem<T extends string = string> {
 
 /** Tabs: underline (default), pills or segmented. Scrolls sideways when crowded. */
 export function Tabs<T extends string>({ value, onChange, items, variant = 'underline', style }: { value: T; onChange: (v: T) => void; items: TabItem<T>[]; variant?: 'underline' | 'pills' | 'segmented'; style?: StyleProp<ViewStyle> }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   const seg = variant === 'segmented'
   return (
@@ -62,7 +62,7 @@ export function Tabs<T extends string>({ value, onChange, items, variant = 'unde
 }
 
 export function Steps({ steps, current }: { steps: { label: string; description?: string }[]; current: number }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   return (
     <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -85,7 +85,7 @@ export function Steps({ steps, current }: { steps: { label: string; description?
 }
 
 export function Pagination({ page, pageCount, onChange, total, pageSize }: { page: number; pageCount: number; onChange: (p: number) => void; total?: number; pageSize?: number }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   const from = total && pageSize ? (page - 1) * pageSize + 1 : 0
   const to = total && pageSize ? Math.min(total, page * pageSize) : 0
@@ -110,7 +110,7 @@ export function Pagination({ page, pageCount, onChange, total, pageSize }: { pag
 
 /** Horizontal filter chips (status, department…). */
 export function Chips<T extends string>({ value, onChange, options, multiple }: { value: T | T[] | null; onChange: (v: T | T[] | null) => void; options: { value: T; label: string; count?: number }[]; multiple?: boolean }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   const sel = Array.isArray(value) ? value : value ? [value] : []
   return (

@@ -17,7 +17,7 @@ import {
 } from 'recharts'
 import { cn } from '../../lib/cn'
 import { fmt } from '../../lib/format'
-import { useKilnOptional } from '../../theme/KilnProvider'
+import { usePoetOptional } from '../../theme/PoetProvider'
 
 /* ------------------------------------------------------------------ */
 /* Theme colours, read from the CSS variables after the theme applies.  */
@@ -43,22 +43,22 @@ const FALLBACK: ChartColors = {
 }
 
 export function useChartColors(): ChartColors {
-  const kiln = useKilnOptional()
+  const poet = usePoetOptional()
   const [colors, setColors] = useState<ChartColors>(FALLBACK)
   useEffect(() => {
-    // Passive effect: runs after KilnProvider's layout effect has written the variables.
+    // Passive effect: runs after PoetProvider's layout effect has written the variables.
     const s = getComputedStyle(document.documentElement)
     const v = (n: string, f: string) => s.getPropertyValue(n).trim() || f
     setColors({
-      series: FALLBACK.series.map((f, i) => v(`--kiln-viz-${i + 1}`, f)),
-      grid: v('--kiln-viz-grid', FALLBACK.grid),
-      axis: v('--kiln-viz-axis', FALLBACK.axis),
-      surface: v('--kiln-surface', FALLBACK.surface),
-      fg: v('--kiln-fg', FALLBACK.fg),
-      muted: v('--kiln-muted', FALLBACK.muted),
-      primary: v('--kiln-primary', FALLBACK.primary),
+      series: FALLBACK.series.map((f, i) => v(`--poet-viz-${i + 1}`, f)),
+      grid: v('--poet-viz-grid', FALLBACK.grid),
+      axis: v('--poet-viz-axis', FALLBACK.axis),
+      surface: v('--poet-surface', FALLBACK.surface),
+      fg: v('--poet-fg', FALLBACK.fg),
+      muted: v('--poet-muted', FALLBACK.muted),
+      primary: v('--poet-primary', FALLBACK.primary),
     })
-  }, [kiln?.theme, kiln?.isDark])
+  }, [poet?.theme, poet?.isDark])
   return colors
 }
 
@@ -151,7 +151,7 @@ export function AreaChart<T extends Record<string, unknown>>({ data, x, series, 
         <RAreaChart data={data} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
           <defs>
             {series.map((s, i) => (
-              <linearGradient key={s.key} id={`kiln-area-${s.key}`} x1="0" y1="0" x2="0" y2="1">
+              <linearGradient key={s.key} id={`poet-area-${s.key}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={colorOf(i)} stopOpacity={0.28} />
                 <stop offset="100%" stopColor={colorOf(i)} stopOpacity={0.02} />
               </linearGradient>
@@ -170,7 +170,7 @@ export function AreaChart<T extends Record<string, unknown>>({ data, x, series, 
               stackId={stacked ? 'a' : undefined}
               stroke={colorOf(i)}
               strokeWidth={2}
-              fill={`url(#kiln-area-${s.key})`}
+              fill={`url(#poet-area-${s.key})`}
               activeDot={{ r: 4, strokeWidth: 2, stroke: c.surface }}
             />
           ))}
@@ -363,7 +363,7 @@ export function BarList({
     <ul className={cn('space-y-2', className)}>
       {items.map((it, i) => (
         <li key={i} className="relative flex items-center gap-3 text-sm">
-          <div className="relative min-w-0 flex-1 overflow-hidden rounded-[calc(var(--kiln-radius-box)-2px)]">
+          <div className="relative min-w-0 flex-1 overflow-hidden rounded-[calc(var(--poet-radius-box)-2px)]">
             <div className="absolute inset-y-0 left-0 rounded-[inherit] bg-primary/12" style={{ width: `${(it.value / top) * 100}%` }} />
             <span className="relative block truncate px-2.5 py-1.5 text-fg">{it.label}</span>
           </div>

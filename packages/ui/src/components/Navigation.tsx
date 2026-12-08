@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 import { cn } from '../lib/cn'
 import { ChevronLeft, ChevronRight } from '../icons'
-import { KLink } from '../theme/KilnProvider'
+import { KLink } from '../theme/PoetProvider'
 import { renderIcon, type IconLike } from './Button'
 
 export interface TabItem<T extends string = string> {
@@ -54,10 +54,10 @@ export function Tabs<T extends string>({ value, onChange, items, variant = 'unde
             onKeyDown={(e) => onKey(e, i)}
             onClick={() => onChange(t.value)}
             className={cn(
-              'kiln-focus inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold transition disabled:opacity-40',
+              'poet-focus inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold transition disabled:opacity-40',
               variant === 'underline' && ['-mb-px border-b-2 px-3 py-2.5', active ? 'border-primary text-primary-ink' : 'border-transparent text-muted hover:text-fg'],
               variant === 'pills' && ['rounded-full px-3.5 py-1.5', active ? 'bg-primary text-primary-fg' : 'text-muted hover:bg-subtle hover:text-fg'],
-              variant === 'segmented' && ['rounded-[calc(var(--kiln-radius)-2px)] px-3 py-1.5', active ? 'bg-surface text-fg shadow-sm' : 'text-muted hover:text-fg'],
+              variant === 'segmented' && ['rounded-[calc(var(--poet-radius)-2px)] px-3 py-1.5', active ? 'bg-surface text-fg shadow-sm' : 'text-muted hover:text-fg'],
             )}
           >
             {renderIcon(t.icon, 'size-4')}
@@ -129,7 +129,7 @@ export interface PaginationProps {
 }
 
 export function Pagination({ page, pageCount, onChange, total, pageSize, pageSizeOptions, onPageSizeChange, className }: PaginationProps) {
-  const btn = 'kiln-focus grid h-8 min-w-8 place-items-center rounded-ctl px-2 text-sm font-medium transition disabled:opacity-40 disabled:pointer-events-none'
+  const btn = 'poet-focus grid h-8 min-w-8 place-items-center rounded-ctl px-2 text-sm font-medium transition disabled:opacity-40 disabled:pointer-events-none'
   const from = total && pageSize ? (page - 1) * pageSize + 1 : 0
   const to = total && pageSize ? Math.min(total, page * pageSize) : 0
   return (
@@ -145,7 +145,7 @@ export function Pagination({ page, pageCount, onChange, total, pageSize, pageSiz
         {pageSizeOptions && onPageSizeChange && (
           <label className="flex items-center gap-1.5">
             <span className="sr-only sm:not-sr-only">Rows</span>
-            <select value={pageSize} onChange={(e) => onPageSizeChange(Number(e.target.value))} className="kiln-field !min-h-8 !w-auto !py-1 !pl-2 !pr-7 text-xs">
+            <select value={pageSize} onChange={(e) => onPageSizeChange(Number(e.target.value))} className="poet-field !min-h-8 !w-auto !py-1 !pl-2 !pr-7 text-xs">
               {pageSizeOptions.map((n) => (
                 <option key={n} value={n}>{n}</option>
               ))}

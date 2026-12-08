@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { IconTile } from '../Badge'
 import { Icon, type IconLike } from '../Icon'
 import { Text } from '../Text'
-import { shadow, useKiln } from '../theme'
+import { shadow, usePoet } from '../theme'
 
 export interface SheetProps {
   open: boolean
@@ -25,7 +25,7 @@ export interface SheetProps {
 
 /** Bottom sheet: the native home for selects, pickers, menus, filters and quick edits. */
 export function Sheet({ open, onClose, title, description, headerLeft, children, footer, scroll = true, maxHeight = 0.88, dismissible = true, contentStyle }: SheetProps) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const insets = useSafeAreaInsets()
   const { height, width } = useWindowDimensions()
   const [visible, setVisible] = useState(open)
@@ -118,7 +118,7 @@ export interface ModalProps {
 
 /** Centered dialog for forms and decisions. */
 export function Modal({ open, onClose, title, description, icon, children, footer, dismissible = true }: ModalProps) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const { height, width } = useWindowDimensions()
   return (
     <RNModal visible={open} transparent animationType="fade" statusBarTranslucent onRequestClose={() => {

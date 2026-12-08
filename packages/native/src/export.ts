@@ -1,9 +1,9 @@
 /**
- * Native export engine — import from '@kiln/native/export' and pass to
- * <KilnProvider exporter={kilnExporter}>. Needs expo-file-system, expo-sharing
+ * Native export engine — import from '@thepoet21/native/export' and pass to
+ * <PoetProvider exporter={poetExporter}>. Needs expo-file-system, expo-sharing
  * and expo-print (all in the Expo SDK: `npx expo install expo-file-system expo-sharing expo-print`).
  *
- * Excel uses the same writer as web (@kiln/core), so the workbook is identical.
+ * Excel uses the same writer as web (@thepoet21/core), so the workbook is identical.
  * PDFs use the same layouts, rendered by the platform print engine.
  * On Expo web, Excel downloads and PDFs open the print dialog.
  */
@@ -11,8 +11,8 @@ import { Platform } from 'react-native'
 import * as FileSystem from 'expo-file-system'
 import * as Print from 'expo-print'
 import * as Sharing from 'expo-sharing'
-import { buildXlsx, documentHtml, reportHtml, toBase64, XLSX_MIME, type DocumentPdfOptions, type ExportColumn, type ExportOptions } from '@kiln/core'
-import type { KilnExporter } from './theme'
+import { buildXlsx, documentHtml, reportHtml, toBase64, XLSX_MIME, type DocumentPdfOptions, type ExportColumn, type ExportOptions } from '@thepoet21/core'
+import type { PoetExporter } from './theme'
 
 const safeName = (n: string) => n.replace(/[^\w.-]+/g, '-').replace(/-+/g, '-').slice(0, 80) || 'export'
 
@@ -73,7 +73,7 @@ async function sharePdf(html: string, filename: string, landscape: boolean) {
   if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(shareUri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: filename })
 }
 
-export const kilnExporter: KilnExporter = {
+export const poetExporter: PoetExporter = {
   async excel<T>(rows: T[], columns: ExportColumn<T>[], opts: ExportOptions) {
     const bytes = buildXlsx([{ rows, columns, name: opts.sheetName ?? opts.title, title: opts.title, subtitle: opts.subtitle }], opts)
     await writeAndShare(bytes, `${safeName(opts.filename)}.xlsx`, XLSX_MIME, 'org.openxmlformats.spreadsheetml.sheet')
@@ -89,5 +89,5 @@ export const kilnExporter: KilnExporter = {
 
 export { exportRowsNative as exportRows }
 function exportRowsNative<T>(format: 'xlsx' | 'pdf', rows: T[], columns: ExportColumn<T>[], opts: ExportOptions) {
-  return format === 'xlsx' ? kilnExporter.excel(rows, columns, opts) : kilnExporter.pdf(rows, columns, opts)
+  return format === 'xlsx' ? poetExporter.excel(rows, columns, opts) : poetExporter.pdf(rows, columns, opts)
 }

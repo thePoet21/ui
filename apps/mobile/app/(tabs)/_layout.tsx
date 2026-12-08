@@ -1,9 +1,9 @@
 import { Tabs } from 'expo-router/js-tabs'
-import { screenOptions, tabIcon, useKiln } from '@kiln/native'
+import { screenOptions, tabIcon, usePoet } from '@thepoet21/native'
 import { useInvoices } from '../../src/shared'
 
 export default function TabsLayout() {
-  const { tokens } = useKiln()
+  const { tokens } = usePoet()
   const o = screenOptions(tokens)
   const overdue = useInvoices().filter((i) => i.status === 'overdue').length
   return (

@@ -2,7 +2,7 @@ import { cloneElement, isValidElement, useState, type ReactElement, type ReactNo
 import { Pressable, View } from 'react-native'
 import { Icon, renderIcon, type IconLike } from '../Icon'
 import { Text } from '../Text'
-import { useKiln } from '../theme'
+import { usePoet } from '../theme'
 import { Sheet } from './Sheet'
 
 /* Same entry model as the web Menu, so menus are defined once and work on both. */
@@ -90,7 +90,7 @@ export function Menu({ trigger, items, title, onNavigate }: MenuProps) {
 }
 
 function MenuList({ entries, onClose, onSub, onNavigate }: { entries: MenuEntry[]; onClose: () => void; onSub: (it: MenuItem) => void; onNavigate?: (href: string) => void }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   const row = (pressed: boolean, disabled?: boolean) => ({
     flexDirection: 'row' as const,

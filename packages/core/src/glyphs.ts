@@ -1,5 +1,5 @@
 /**
- * Kiln icon set — 24×24 grid, round joins, drawn for admin systems.
+ * Poet icon set — 24×24 grid, round joins, drawn for admin systems.
  *
  * Each glyph has:
  *   d       outline (stroked with currentColor; weight comes from the theme)
@@ -36,6 +36,8 @@ export type IconCategory =
   | 'Analytics'
   | 'Communication'
   | 'System'
+  | 'Website'
+  | 'Social'
 
 /* geometry helpers */
 const rr = (x: number, y: number, w: number, h: number, r: number) =>
@@ -268,6 +270,26 @@ export const glyphs = {
   login: { d: 'M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M4 12h10M10.5 8.5L14 12l-3.5 3.5', category: 'System', tags: 'sign in enter' },
   database: { d: 'M12 4c4.1 0 7.5 1.1 7.5 2.5S16.1 9 12 9 4.5 7.9 4.5 6.5 7.9 4 12 4zM4.5 6.5v11C4.5 18.9 7.9 20 12 20s7.5-1.1 7.5-2.5v-11M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5', accent: 'M12 4c4.1 0 7.5 1.1 7.5 2.5S16.1 9 12 9 4.5 7.9 4.5 6.5 7.9 4 12 4z', category: 'System', tags: 'data storage backup' },
   integration: { d: `${rr(3, 3, 7, 7, 1.8)}${rr(14, 14, 7, 7, 1.8)}M10 6.5h4.5a3 3 0 0 1 3 3V14M14 17.5H9.5a3 3 0 0 1-3-3V10`, accent: rr(3, 3, 7, 7, 1.8), category: 'System', tags: 'api connect webhook' },
+
+  /* ───────────── Website ───────────── */
+  globe: { d: `${CIRCLE}M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z`, accent: CIRCLE, category: 'Website', tags: 'web language international world' },
+  play: { d: `${CIRCLE}M10 8.5v7l5.5-3.5z`, accent: 'M10 8.5v7l5.5-3.5z', category: 'Website', tags: 'video watch demo' },
+  quote: { d: 'M5 7.5h5v5c0 2.8-1.4 4.5-4 5M14 7.5h5v5c0 2.8-1.4 4.5-4 5', accent: 'M5 7.5h5v5H5zM14 7.5h5v5h-5z', category: 'Website', tags: 'testimonial review' },
+  bolt: { d: 'M13 3 5 13.5h6L10 21l8-10.5h-6z', accent: 'M13 3 5 13.5h6L10 21l8-10.5h-6z', category: 'Website', tags: 'fast speed power' },
+  heart: { d: 'M12 20.5l-7-7A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7 5.7z', accent: 'M12 20.5l-7-7A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7 5.7z', category: 'Website', tags: 'like love favourite care' },
+  'arrow-up-right': { d: 'M7 17 17 7M8 7h9v9', category: 'Website', tags: 'external learn more link' },
+  image: { d: `${rr(3, 4, 18, 16, 2.5)}${c(8.5, 9.5, 1.8)}M21 15.5l-5-5-9 9.5`, accent: 'M21 15.5l-5-5-9 9.5h11.5a2.5 2.5 0 0 0 2.5-2.5z', category: 'Website', tags: 'photo picture gallery media' },
+  cookie: { d: 'M20.5 12A8.5 8.5 0 1 1 12 3.5a3 3 0 0 0 3.5 3.5 3 3 0 0 0 5 5z', accent: 'M20.5 12A8.5 8.5 0 1 1 12 3.5a3 3 0 0 0 3.5 3.5 3 3 0 0 0 5 5z', solid: `${c(9, 10, 1.1)}${c(13.5, 14.5, 1.1)}${c(8.5, 15, 1)}`, category: 'Website', tags: 'consent privacy' },
+
+  /* ───────────── Social ───────────── */
+  facebook: { d: 'M14.5 8H17V4.5h-2.5A4 4 0 0 0 10.5 8.5V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V8.8a.8.8 0 0 1 .5-.8z', accent: 'M14.5 8H17V4.5h-2.5A4 4 0 0 0 10.5 8.5V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V8.8a.8.8 0 0 1 .5-.8z', category: 'Social', tags: 'social' },
+  instagram: { d: `${rr(3.5, 3.5, 17, 17, 5)}${c(12, 12, 3.8)}`, accent: rr(3.5, 3.5, 17, 17, 5), solid: c(17.2, 6.8, 1.1), category: 'Social', tags: 'social photo' },
+  linkedin: { d: `${rr(3.5, 3.5, 17, 17, 3)}M8 10.5v6M12 16.5V13a2 2 0 0 1 4 0v3.5M12 13v-2.5`, accent: rr(3.5, 3.5, 17, 17, 3), solid: c(8, 7.6, 1.1), category: 'Social', tags: 'social jobs professional' },
+  x: { d: 'M4 4h4.5L20 20h-4.5zM19.5 4l-6.2 7M10.7 13 4.5 20', category: 'Social', tags: 'twitter social' },
+  youtube: { d: `${rr(2.5, 6, 19, 12, 4)}M10.2 9.5v5l4.3-2.5z`, accent: rr(2.5, 6, 19, 12, 4), solid: 'M10.2 9.5v5l4.3-2.5z', category: 'Social', tags: 'video social' },
+  whatsapp: { d: 'M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4zM9 8.6c0 3.6 2.9 6.4 6.4 6.4l1-1.7-2-1-1 1a4 4 0 0 1-2.1-2.1l1-1-1-2z', accent: 'M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z', category: 'Social', tags: 'chat message social' },
+  github: { d: `${CIRCLE}M9.5 20v-2.5c-2.5.5-3-1-3.5-2M14.5 20v-3a2 2 0 0 0-.6-1.5c2-.2 3.6-1 3.6-3.8a3 3 0 0 0-.8-2.1 2.8 2.8 0 0 0-.1-2.1s-.7-.2-2.2.8a7.5 7.5 0 0 0-4 0C8.9 6.8 8.2 7 8.2 7a2.8 2.8 0 0 0-.1 2.1 3 3 0 0 0-.8 2.1c0 2.8 1.6 3.6 3.6 3.8a2 2 0 0 0-.6 1.5`, category: 'Social', tags: 'code social' },
+  tiktok: { d: 'M14 3.5v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3.5a4.5 4.5 0 0 0 4.5 4.5', category: 'Social', tags: 'video social' },
 } satisfies Record<string, Glyph>
 
-export type KilnIconName = keyof typeof glyphs
+export type PoetIconName = keyof typeof glyphs

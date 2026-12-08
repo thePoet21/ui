@@ -1,9 +1,9 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import { ActivityIndicator, Pressable, View, type StyleProp, type ViewStyle } from 'react-native'
-import { alpha } from '@kiln/core'
+import { alpha } from '@thepoet21/core'
 import { IconColorContext, renderIcon, type IconLike } from './Icon'
 import { Text } from './Text'
-import { controlHeight, font, shadow, useKiln } from './theme'
+import { controlHeight, font, shadow, usePoet } from './theme'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'soft' | 'danger' | 'success' | 'link'
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -26,7 +26,7 @@ export interface ButtonProps {
 }
 
 export function Button({ children, onPress, variant = 'primary', size = 'md', icon, iconRight, loading, disabled, block, style, accessibilityLabel }: ButtonProps) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const onBrand = useContext(OnBrandContext)
   const c = t.color
   const h = { xs: 30, sm: 36, md: controlHeight(t), lg: 54 }[size]
@@ -105,7 +105,7 @@ export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'icon' |
 }
 
 export function IconButton({ icon, label, size = 'md', variant = 'ghost', style, ...rest }: IconButtonProps) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const d = { xs: 30, sm: 36, md: controlHeight(t), lg: 54 }[size]
   return <Button icon={icon} size={size} variant={variant} accessibilityLabel={label} style={[{ width: d, paddingHorizontal: 0 }, style]} {...rest} />
 }

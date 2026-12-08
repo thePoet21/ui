@@ -15,7 +15,7 @@ export default defineConfig({
       fileName: () => 'index.js',
     },
     rollupOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, 'recharts', 'clsx', 'tailwind-merge', /^@kiln\/core/, 'fflate', 'jspdf', 'jspdf-autotable'],
+      external: [/^react($|\/)/, /^react-dom($|\/)/, 'recharts', 'clsx', 'tailwind-merge', /^@thepoet21\/core/, 'fflate', 'jspdf', 'jspdf-autotable'],
     },
   },
 })

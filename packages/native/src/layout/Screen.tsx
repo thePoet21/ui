@@ -1,12 +1,12 @@
 import type { ReactElement, ReactNode } from 'react'
 import { Pressable, RefreshControl, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { alpha, statusMeta, type KilnTokens } from '@kiln/core'
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { alpha, statusMeta, type PoetTokens } from '@thepoet21/core'
 import { OnBrandContext } from '../Button'
 import { Icon, IconColorContext, renderIcon, type IconLike } from '../Icon'
 import { Text } from '../Text'
-import { font, useKiln } from '../theme'
+import { font, usePoet } from '../theme'
 
 export interface ScreenProps {
   children: ReactNode
@@ -26,7 +26,7 @@ export interface ScreenProps {
 
 /** A screen: canvas background, safe areas, scroll + pull-to-refresh, consistent spacing. */
 export function Screen({ children, scroll = true, padded = true, refreshing, onRefresh, safeTop, footer, contentStyle }: ScreenProps) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const insets = useSafeAreaInsets()
   const pad: ViewStyle = { padding: padded ? 16 : 0, paddingTop: (padded ? 16 : 0) + (safeTop ? insets.top : 0), gap: 16, paddingBottom: (padded ? 24 : 0) + (footer ? 0 : insets.bottom) }
   return (
@@ -58,9 +58,9 @@ export interface PageHeaderProps {
   style?: StyleProp<ViewStyle>
 }
 
-/** The gradient page banner from the web kit, drawn with SVG so it works everywhere. */
+/** The page banner from the web kit: solid brand colour, or a gradient when the theme sets one. */
 export function PageHeader({ title, subtitle, icon, status, actions, variant = 'banner', style }: PageHeaderProps) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const banner = variant === 'banner'
   const meta = status ? statusMeta(status) : null
   const fg = banner ? '#ffffff' : t.color.fg
@@ -69,14 +69,12 @@ export function PageHeader({ title, subtitle, icon, status, actions, variant = '
       {banner && (
         <Svg style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} width="100%" height="100%" preserveAspectRatio="none">
           <Defs>
-            <LinearGradient id="kilnHeader" x1="0" y1="0" x2="1" y2="1">
+            <LinearGradient id="poetHeader" x1="0" y1="0" x2="1" y2="1">
               <Stop offset="0" stopColor={t.color.headerFrom} />
               <Stop offset="1" stopColor={t.color.headerTo} />
             </LinearGradient>
           </Defs>
-          <Rect x="0" y="0" width="100%" height="100%" fill="url(#kilnHeader)" />
-          <Circle cx="92%" cy="-10%" r="90" fill="none" stroke="#ffffff" strokeOpacity={0.1} strokeWidth={2} />
-          <Circle cx="92%" cy="-10%" r="52" fill="#ffffff" fillOpacity={0.06} />
+          <Rect x="0" y="0" width="100%" height="100%" fill="url(#poetHeader)" />
         </Svg>
       )}
       <IconColorContext.Provider value={fg}>
@@ -111,7 +109,7 @@ export function PageHeader({ title, subtitle, icon, status, actions, variant = '
 
 /** Simple top bar for screens without a navigation header (or custom stacks). */
 export function AppBar({ title, subtitle, onBack, actions, safeTop = true }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; safeTop?: boolean }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const insets = useSafeAreaInsets()
   return (
     <View style={{ paddingTop: safeTop ? insets.top : 0, backgroundColor: t.color.surface, borderBottomWidth: 1, borderBottomColor: t.color.line }}>
@@ -150,7 +148,7 @@ export interface NavGroup {
 
 /** Grouped navigation list (drawer content or a "More" tab), driven by the web nav config. */
 export function NavList({ nav, activeHref, onNavigate, header }: { nav: NavGroup[]; activeHref?: string; onNavigate: (href: string) => void; header?: ReactElement }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const s = t.color.sidebar
   return (
     <View style={{ gap: 18, backgroundColor: s.bg, paddingVertical: 12 }}>
@@ -182,8 +180,8 @@ export function NavList({ nav, activeHref, onNavigate, header }: { nav: NavGroup
   )
 }
 
-/** React Navigation / expo-router theme from Kiln tokens: `<ThemeProvider value={navigationTheme(tokens)}>`. */
-export function navigationTheme(t: KilnTokens) {
+/** React Navigation / expo-router theme from Poet tokens: `<ThemeProvider value={navigationTheme(tokens)}>`. */
+export function navigationTheme(t: PoetTokens) {
   const f = (weight: '400' | '500' | '600' | '700', fam?: string) => ({ fontFamily: fam ?? 'System', fontWeight: weight })
   return {
     dark: t.dark,
@@ -193,7 +191,7 @@ export function navigationTheme(t: KilnTokens) {
 }
 
 /** Screen options for stacks and tabs that match the theme. */
-export function screenOptions(t: KilnTokens) {
+export function screenOptions(t: PoetTokens) {
   return {
     headerStyle: { backgroundColor: t.color.surface },
     headerTintColor: t.color.fg,

@@ -127,7 +127,7 @@ export function usePresence(open: boolean, ms = 160) {
   return mounted || open
 }
 
-export function useStableId(prefix = 'kiln') {
+export function useStableId(prefix = 'poet') {
   return `${prefix}-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 }
 

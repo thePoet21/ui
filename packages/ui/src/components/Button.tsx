@@ -1,6 +1,6 @@
 import { createContext, forwardRef, isValidElement, useContext, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
 import { cn } from '../lib/cn'
-import { KLink } from '../theme/KilnProvider'
+import { KLink } from '../theme/PoetProvider'
 import { Spinner } from './Feedback'
 import { Icon, hasIcon, type IconName } from '../icons/Icon'
 
@@ -12,7 +12,7 @@ export type IconLike = IconName | ComponentType<{ className?: string }> | ReactN
 
 export function renderIcon(icon: IconLike | undefined, className = 'size-4 shrink-0') {
   if (!icon) return null
-  // Icon names from the Kiln set (or registered by the system): icon="invoice"
+  // Icon names from the Poet set (or registered by the system): icon="invoice"
   if (typeof icon === 'string' && hasIcon(icon)) return <Icon name={icon} className={className} />
   if (isValidElement(icon)) return icon
   if (typeof icon === 'function' || (typeof icon === 'object' && icon !== null && '$$typeof' in icon)) {
@@ -48,7 +48,7 @@ const ON_BRAND: Partial<Record<ButtonVariant, string>> = {
 const SIZES: Record<ButtonSize, string> = {
   xs: 'h-7 px-2.5 text-xs gap-1',
   sm: 'h-8 px-3 text-xs gap-1.5',
-  md: 'h-(--kiln-ctl-h) px-4 text-sm gap-2',
+  md: 'h-(--poet-ctl-h) px-4 text-sm gap-2',
   lg: 'h-12 px-6 text-base gap-2',
 }
 
@@ -58,7 +58,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean
   icon?: IconLike
   iconRight?: IconLike
-  /** Render as a link (uses the router link from KilnProvider). */
+  /** Render as a link (uses the router link from PoetProvider). */
   href?: string
   block?: boolean
 }
@@ -69,7 +69,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 ) {
   const onBrand = useContext(OnBrandContext)
   const cls = cn(
-    'kiln-focus inline-flex select-none items-center justify-center whitespace-nowrap rounded-ctl font-semibold transition disabled:pointer-events-none disabled:opacity-50',
+    'poet-focus inline-flex select-none items-center justify-center whitespace-nowrap rounded-ctl font-semibold transition disabled:pointer-events-none disabled:opacity-50',
     SIZES[size],
     (onBrand && ON_BRAND[variant]) || VARIANTS[variant],
     block && 'w-full',
@@ -107,7 +107,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   { icon, label, size = 'md', variant = 'ghost', className, ...rest },
   ref,
 ) {
-  const dim = { xs: 'w-7 !px-0', sm: 'w-8 !px-0', md: 'w-(--kiln-ctl-h) !px-0', lg: 'w-12 !px-0' }[size]
+  const dim = { xs: 'w-7 !px-0', sm: 'w-8 !px-0', md: 'w-(--poet-ctl-h) !px-0', lg: 'w-12 !px-0' }[size]
   return <Button ref={ref} size={size} variant={variant} icon={icon} aria-label={label} title={label} className={cn(dim, className)} {...rest} />
 })
 

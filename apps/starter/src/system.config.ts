@@ -4,8 +4,8 @@
  *  new system: name, brand, theme, currency, navigation and export footer.
  * ─────────────────────────────────────────────────────────────────────────
  */
-// Platform-neutral: imports only @kiln/core, so the web app and the Expo app share this file.
-import { presets, registerStatuses, type KilnTheme, type NavConfigGroup as NavGroup } from '@kiln/core'
+// Platform-neutral: imports only @thepoet21/core, so the web app and the Expo app share this file.
+import { presets, registerStatuses, type PoetTheme, type NavConfigGroup as NavGroup } from '@thepoet21/core'
 
 export const system = {
   name: 'Starter System',
@@ -20,11 +20,13 @@ export const system = {
 
 /**
  * Start from a preset and override what you need:
- *   presets.pbm          — white sidebar, blue gradient headers (ERP / corporate)
- *   presets.marketplace  — deep-green sidebar, lime active pill, rounded
- *   presets.default | presets.midnight | presets.ember
+ *   presets.default    — neutral indigo, light sidebar
+ *   presets.corporate  — white sidebar, ocean blue + amber accent (business / ERP)
+ *   presets.forest     — deep-green sidebar, lime accent, fully rounded
+ *   presets.midnight   — dark-first console
+ *   presets.ember      — warm brand-coloured sidebar
  */
-export const theme: KilnTheme = {
+export const theme: PoetTheme = {
   ...presets.default,
   // primary: '#0f766e',   // your brand colour — accents, icon tints and charts follow it
   // sidebar: 'dark',

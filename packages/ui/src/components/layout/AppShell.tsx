@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { useEscape, useMediaQuery, useScrollLock } from '../../lib/hooks'
 import { BellIcon, ChevronDown, LogoutIcon, MenuIcon, MoonIcon, SidebarIcon, SunIcon, XIcon } from '../../icons'
-import { useKilnOptional } from '../../theme/KilnProvider'
+import { usePoetOptional } from '../../theme/PoetProvider'
 import { Avatar } from '../Badge'
 import { IconButton } from '../Button'
 import { Menu, type MenuEntry } from '../Menu'
@@ -52,13 +52,13 @@ export interface AppShellProps {
   children: ReactNode
 }
 
-const COLLAPSE_KEY = 'kiln:sidebar-collapsed'
+const COLLAPSE_KEY = 'poet:sidebar-collapsed'
 
 /** NotificationBell: unread count + dropdown list. */
 export function NotificationBell({ items, onOpen }: { items: ShellNotification[]; onOpen?: () => void }) {
   const unread = items.filter((n) => n.unread).length
-  const kiln = useKilnOptional()
-  const L = kiln?.Link
+  const poet = usePoetOptional()
+  const L = poet?.Link
   return (
     <Menu
       width="w-80"
@@ -78,7 +78,7 @@ export function NotificationBell({ items, onOpen }: { items: ShellNotification[]
         <p className="font-semibold">Notifications</p>
         {unread > 0 && <span className="text-xs text-muted">{unread} unread</span>}
       </div>
-      <ul className="kiln-scroll max-h-96 overflow-y-auto">
+      <ul className="poet-scroll max-h-96 overflow-y-auto">
         {items.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted">You're all caught up.</li>}
         {items.map((n) => {
           const content = (
@@ -99,10 +99,10 @@ export function NotificationBell({ items, onOpen }: { items: ShellNotification[]
 }
 
 export function ThemeToggle() {
-  const kiln = useKilnOptional()
-  if (!kiln) return null
-  const dark = kiln.isDark
-  return <IconButton icon={dark ? SunIcon : MoonIcon} label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => kiln.setTheme((t) => ({ ...t, mode: dark ? 'light' : 'dark' }))} />
+  const poet = usePoetOptional()
+  if (!poet) return null
+  const dark = poet.isDark
+  return <IconButton icon={dark ? SunIcon : MoonIcon} label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => poet.setTheme((t) => ({ ...t, mode: dark ? 'light' : 'dark' }))} />
 }
 
 function UserButton({ user, items }: { user: ShellUser; items: MenuEntry[] }) {
@@ -111,7 +111,7 @@ function UserButton({ user, items }: { user: ShellUser; items: MenuEntry[] }) {
       width="w-60"
       items={[{ heading: user.email ?? user.name }, ...items]}
       trigger={
-        <button type="button" className="kiln-focus flex items-center gap-2.5 rounded-ctl py-1 pl-1 pr-2 hover:bg-subtle">
+        <button type="button" className="poet-focus flex items-center gap-2.5 rounded-ctl py-1 pl-1 pr-2 hover:bg-subtle">
           <Avatar name={user.name} src={user.avatar} size="sm" />
           <span className="hidden text-left leading-tight md:block">
             <span className="block max-w-40 truncate text-sm font-semibold text-fg">{user.name}</span>
@@ -156,7 +156,7 @@ export function AppShell({
       return false
     }
   })
-  const kiln = useKilnOptional()
+  const poet = usePoetOptional()
 
   useEffect(() => {
     try {
@@ -166,7 +166,7 @@ export function AppShell({
     }
   }, [collapsed])
   // Close the drawer on navigation and when growing to desktop.
-  useEffect(() => setMobileOpen(false), [kiln?.currentPath, desktop])
+  useEffect(() => setMobileOpen(false), [poet?.currentPath, desktop])
   useScrollLock(mobileOpen && !desktop)
   useEscape(() => setMobileOpen(false), mobileOpen)
 
@@ -176,7 +176,7 @@ export function AppShell({
     <div className="min-h-screen bg-canvas lg:flex">
       {/* Desktop sidebar */}
       <aside
-        data-kiln-print="hide"
+        data-poet-print="hide"
         className={cn('sticky top-0 hidden h-screen shrink-0 border-r border-sidebar-line transition-[width] duration-200 lg:block', collapsed ? 'w-[76px]' : 'w-[264px]')}
       >
         <Sidebar brand={brand} nav={nav} header={sidebarHeader} footer={sidebarFooter} searchable={sidebarSearch} collapsed={collapsed} />
@@ -185,8 +185,8 @@ export function AppShell({
       {/* Mobile drawer */}
       {mobileOpen && !desktop && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/45 animate-kiln-fade" onClick={() => setMobileOpen(false)} aria-hidden />
-          <aside className="absolute inset-y-0 left-0 w-[284px] max-w-[85vw] shadow-2xl animate-kiln-fade">
+          <div className="absolute inset-0 bg-black/45 animate-poet-fade" onClick={() => setMobileOpen(false)} aria-hidden />
+          <aside className="absolute inset-y-0 left-0 w-[284px] max-w-[85vw] shadow-2xl animate-poet-fade">
             <Sidebar brand={brand} nav={nav} header={sidebarHeader} footer={sidebarFooter} searchable={sidebarSearch} onNavigate={() => setMobileOpen(false)} />
             <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu" className="absolute -right-11 top-3 grid size-9 place-items-center rounded-full bg-surface text-fg shadow">
               <XIcon size={18} />
@@ -196,7 +196,7 @@ export function AppShell({
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header data-kiln-print="hide" className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/75">
+        <header data-poet-print="hide" className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/75">
           <div className="flex h-16 items-center gap-2 px-3 sm:px-5">
             <IconButton icon={MenuIcon} label="Open menu" className="lg:hidden" onClick={() => setMobileOpen(true)} />
             <IconButton icon={SidebarIcon} label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} className="hidden lg:inline-flex" onClick={() => setCollapsed((c) => !c)} />

@@ -1,10 +1,10 @@
 import { createContext, isValidElement, useContext, useSyncExternalStore, type ReactElement, type ReactNode } from 'react'
 import type { ColorValue, StyleProp, ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { getGlyph, hasIcon, iconStore, type IconName } from '@kiln/core'
-import { useKiln } from './theme'
+import { getGlyph, hasIcon, iconStore, type IconName } from '@thepoet21/core'
+import { usePoet } from './theme'
 
-export { registerIcons, hasIcon, listIcons, type IconName, type CustomGlyph } from '@kiln/core'
+export { registerIcons, hasIcon, listIcons, type IconName, type CustomGlyph } from '@thepoet21/core'
 
 /** Colour that icons inherit when no `color` is passed (RN has no CSS currentColor). */
 export const IconColorContext = createContext<string | null>(null)
@@ -22,16 +22,16 @@ export interface IconProps {
 
 const warned = new Set<string>()
 
-/** Kiln icon on native: same glyphs, styles and registry as web. */
+/** Poet icon on native: same glyphs, styles and registry as web. */
 export function Icon({ name, size = 20, color, strokeWidth, style, title }: IconProps) {
   useSyncExternalStore(iconStore.subscribe, iconStore.getVersion, iconStore.getVersion)
-  const { tokens } = useKiln()
+  const { tokens } = usePoet()
   const inherited = useContext(IconColorContext)
   const g = getGlyph(name)
   if (!g) {
     if (!warned.has(name)) {
       warned.add(name)
-      console.warn(`[kiln] Unknown icon "${name}". Register it with registerIcons().`)
+      console.warn(`[poet] Unknown icon "${name}". Register it with registerIcons().`)
     }
     return null
   }

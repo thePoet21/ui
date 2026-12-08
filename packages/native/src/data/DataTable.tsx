@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native'
-import { alpha, displayValue, type ExportColumn, type ExportFormat, type ExportOptions } from '@kiln/core'
+import { alpha, displayValue, type ExportColumn, type ExportFormat, type ExportOptions } from '@thepoet21/core'
 import { Button, IconButton } from '../Button'
 import { EmptyState, Skeleton } from '../Feedback'
 import { Checkbox, Input } from '../form/Field'
@@ -8,7 +8,7 @@ import { Icon } from '../Icon'
 import { Pagination } from '../Navigation'
 import { Menu, type MenuEntry } from '../overlay/Menu'
 import { Text } from '../Text'
-import { shadow, useKiln } from '../theme'
+import { shadow, usePoet } from '../theme'
 import { ExportMenu, type ExportKind } from './ExportMenu'
 
 export type SortDir = 'asc' | 'desc'
@@ -108,7 +108,7 @@ export function DataTable<T>({
   currency,
   locale,
 }: DataTableProps<T>) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const c = t.color
   const { width } = useWindowDimensions()
   const mode = layout === 'auto' ? (width >= 768 ? 'table' : 'cards') : layout

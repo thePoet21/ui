@@ -1,36 +1,71 @@
-# Kiln UI
+# thePoet21 UI
 
-A universal UI pack for admin systems: the same theme, icons, components and
+A universal UI pack for admin systems and websites: the same theme, icons, components and
 Excel/PDF export on the **web** (React + Tailwind v4 + Vite) and on **phones and
-tablets** (React Native / Expo), plus ready starter apps for both.
+tablets** (React Native / Expo), plus ready starter apps for both. MIT licensed.
+
+```bash
+npm install @thepoet21/ui                 # web
+npx expo install @thepoet21/native        # React Native / Expo
+```
 
 ```
-packages/core      @kiln/core   — platform-free: theme + presets, icon drawings + registry,
-                                  statuses, formatters, useForm, dates, Excel writer, PDF layouts
-packages/ui        @kiln/ui     — web components (Tailwind v4)
-packages/native    @kiln/native — React Native / Expo components (same names and props)
+packages/core      @thepoet21/core   — platform-free: theme + presets, icon drawings + registry,
+                                       statuses, formatters, useForm, dates, Excel writer, PDF layouts
+packages/ui        @thepoet21/ui     — web components + website blocks (Tailwind v4)
+packages/native    @thepoet21/native — React Native / Expo components (same names and props)
 apps/starter       web admin system (copy this per system)
 apps/mobile        Expo app that reuses the web starter's config, data and helpers
 apps/showcase      every web component and icon, live theme switching
+apps/website       a complete demo website built from the site blocks, with a live Customize panel
 scripts/           create-system.mjs — scaffolds systems/<name> from the starter
+```
+
+## Websites
+
+`@thepoet21/ui` also ships general website blocks: not only for system landing pages, but for any
+site (company, agency, NGO, school, church, hotel, shop, portfolio).
+
+| Block | Ways to customize |
+|---|---|
+| `Navbar` | `solid`, `blur`, `transparent` (over hero), `floating`, `brand`; dropdowns and mega menus with icons; mobile menu; link alignment |
+| `AnnouncementBar` | brand / dark / muted, link, dismiss |
+| `Hero` | `centered`, `split` (+ `reverse`), `background` (image or gradient), `minimal`; eyebrow, actions, media, footnote, full height |
+| `SiteSection` | `tone`: default, muted, brand, dark, gradient, image; padding; width; heading (eyebrow/title/description/action); left or centered |
+| `FeatureGrid`, `FeatureRows` | cards, plain, icon-left, bordered; 1–4 columns; alternating media rows with bullets |
+| `StatsBand`, `StepsSection` | plain, cards, divided; horizontal or vertical steps |
+| `Testimonials` | grid, single (with arrows), swipeable row; star ratings |
+| `PricingTable` | monthly/yearly switch, highlighted plan, badges, included/excluded features, any currency |
+| `FAQ`, `CtaBand`, `Newsletter` | one or two columns; boxed or inline CTA; inline or stacked form |
+| `TeamGrid`, `ContentCards`, `Gallery`, `LogoCloud` | cards/plain/horizontal; lightbox gallery; logo row, grid or marquee |
+| `ContactSection` | contact details + validated form (or your own form/map) |
+| `Footer` | `columns`, `simple`, `centered`; default, muted, dark or brand; socials, newsletter, legal links |
+| `CookieBanner`, `BackToTop`, `SocialLinks`, `BrowserMockup`, `PhoneMockup`, `MediaPlaceholder`, `Highlight`, `Eyebrow`, `Container` | helpers |
+
+Every block follows the theme (colours, fonts, corner radius, icon style), and blocks inside a
+dark section switch their text, cards and buttons automatically. Combine presets, tones and
+variants to get very different designs from the same pieces. Try it:
+
+```bash
+npm run dev:website
 ```
 
 ## Web and mobile from one config
 
-`apps/starter/src/system.config.ts` imports only `@kiln/core`, so the web app and
+`apps/starter/src/system.config.ts` imports only `@thepoet21/core`, so the web app and
 the Expo app share the same theme, navigation, statuses and demo data
 (`apps/mobile/src/shared.ts` re-exports them). Change the brand colour once and
 both platforms follow.
 
-| | Web (`@kiln/ui`) | Native (`@kiln/native`) |
+| | Web (`@thepoet21/ui`) | Native (`@thepoet21/native`) |
 |---|---|---|
-| Theme | CSS variables from `KilnTheme` | Resolved colour tokens from the same `KilnTheme` |
+| Theme | CSS variables from `PoetTheme` | Resolved colour tokens from the same `PoetTheme` |
 | Icons | SVG, `<Icon name="payslip" />` | react-native-svg, same names, same `registerIcons()` |
 | Tables | `DataTable` (table) | `DataTable` — cards on phones, table on tablets; search, sort, filters, selection, bulk actions, row menus, column toggle, pagination |
 | Dropdowns | Menus, SelectMenu, Combobox, Date/Range pickers | Same API, opened as bottom sheets; sub-menus, checkbox and radio items |
 | Overlays | Modal, Drawer, `confirm()`, `toast` | Modal, Sheet, `confirm()`, `toast` |
 | Charts | recharts | Built on react-native-svg; tap a point for values |
-| Excel | Shared writer in `@kiln/core` → download | Same writer → share sheet |
+| Excel | Shared writer in `@thepoet21/core` → download | Same writer → share sheet |
 | PDF | jsPDF | Same layouts → platform print engine (expo-print) → share sheet |
 
 Run the Expo app:
@@ -49,11 +84,11 @@ In a native app, wrap the root once:
 
 ```tsx
 import { SafeAreaProvider } from 'react-native-safe-area-context'
-import { KilnProvider } from '@kiln/native'
-import { kilnExporter } from '@kiln/native/export'   // Excel/PDF (needs expo-file-system, expo-sharing, expo-print)
+import { PoetProvider } from '@thepoet21/native'
+import { poetExporter } from '@thepoet21/native/export'   // Excel/PDF (needs expo-file-system, expo-sharing, expo-print)
 
 <SafeAreaProvider>
-  <KilnProvider theme={theme} exporter={kilnExporter}>…</KilnProvider>
+  <PoetProvider theme={theme} exporter={poetExporter}>…</PoetProvider>
 </SafeAreaProvider>
 ```
 
@@ -88,12 +123,12 @@ Then `npm install` and `npm run dev -w @systems/hr-portal`. Edit
 ## Customising a system
 
 Everything visual comes from the system's theme. The pack itself carries no
-brand colours: accents, icon tints, single-series charts and the page-header
-gradient are all derived from `primary` unless the system sets them.
+brand colours: accents, icon tints, single-series charts and the solid page-header
+banner are all derived from `primary` unless the system sets them.
 
 ```ts
 // system.config.ts
-export const theme: KilnTheme = {
+export const theme: PoetTheme = {
   ...presets.default,
   primary: '#0f766e',            // the only colour you must set
   secondary: '#f59e0b',          // optional brand accent
@@ -104,11 +139,21 @@ export const theme: KilnTheme = {
   font: '"Inter", sans-serif',
   icons: { style: 'duotone', stroke: 1.75, accent: 'tint' },
   chartPalette: ['#0f766e', '#7c3aed', '#ea580c'],   // optional, multi-series charts
+  header: '#0b5e58',             // optional solid page-header colour (default: primary)
+  // headerGradient: ['#0f766e', '#134e4a'],          // opt-in gradient instead of solid
 }
 ```
 
-Presets are starting points, not requirements: `default`, `pbm` (white sidebar,
-gradient headers), `marketplace` (deep sidebar, pill controls), `midnight`, `ember`.
+Presets are starting points, not requirements:
+
+| Preset | Look |
+|---|---|
+| `default` | Neutral indigo, light sidebar |
+| `corporate` | White sidebar, ocean blue with an amber accent (business / ERP) |
+| `forest` | Deep-green sidebar, lime accent, fully rounded controls |
+| `midnight` | Dark-first console |
+| `ember` | Warm brand-coloured sidebar |
+
 Users can also change the theme at runtime on the starter's Settings → Appearance
 page; **Copy config** gives the snippet to paste back into `system.config.ts`.
 
@@ -174,16 +219,37 @@ totals row and page numbers.
 
 ## Using the pack in other apps
 
-It works in any **React web app**: the starter (Vite), Next.js, or a Laravel app using Inertia + React (like Newpbm).
+It works in any **React web app**: the starter (Vite), Next.js, or a Laravel app using Inertia + React.
 On phones it works as a responsive web app; to ship it as an installable Android/iOS app, wrap the built system
 with Capacitor or make it a PWA. It does not run inside React Native (no DOM/CSS there), and the components
 cannot be used from Vue or Blade, though the precompiled CSS can be.
 
 
 - **Tailwind v4 + React (Vite, Next):**
-  `@import "tailwindcss"; @import "@kiln/ui/styles.css";`, then wrap the app in
-  `<KilnProvider theme={…} linkComponent={YourRouterLink} currentPath={pathname}>`.
+  `@import "tailwindcss"; @import "@thepoet21/ui/styles.css";`, then wrap the app in
+  `<PoetProvider theme={…} linkComponent={YourRouterLink} currentPath={pathname}>`.
 - **Tailwind v3 apps (e.g. a Laravel/Inertia app):** import the precompiled
-  `@kiln/ui/standalone.css` instead (no preflight, so it sits beside existing styles).
+  `@thepoet21/ui/standalone.css` instead (no preflight, so it sits beside existing styles).
   Inertia's `<Link href>` works directly as `linkComponent`.
 - Build the pack for publishing with `npm run build:ui` (ESM bundle, types, CSS).
+
+## Publishing a new version (maintainer)
+
+1. Bump `version` in `packages/core`, `packages/ui` and `packages/native` (keep them in step;
+   also bump the `@thepoet21/core` dependency range in ui and native if needed).
+2. Either publish from your machine:
+
+   ```bash
+   npm login
+   npm run release
+   ```
+
+   or create a GitHub release (tag `v0.1.0` etc.). The `Publish to npm` workflow builds and
+   publishes all three packages. It needs a repository secret `NPM_TOKEN`
+   (npmjs.com → Access Tokens → Granular token with publish rights for `@thepoet21`).
+
+CI (`.github/workflows/ci.yml`) type-checks and builds every push and pull request.
+
+## License
+
+MIT © thePoet21

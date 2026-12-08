@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native'
-import { alpha, type Tone } from '@kiln/core'
+import { alpha, type Tone } from '@thepoet21/core'
 import { IconTile, useToneColors } from './Badge'
 import { Icon, type IconLike } from './Icon'
 import { Text } from './Text'
-import { shadow, useKiln } from './theme'
+import { shadow, usePoet } from './theme'
 
 export function Card({ children, style, onPress, padded = true }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; padded?: boolean }) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const base: ViewStyle = { backgroundColor: t.color.surface, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.color.line, padding: padded ? 16 : 0, overflow: 'hidden' }
   if (!onPress) return <View style={[base, shadow(1, isDark), style]}>{children}</View>
   return (
@@ -31,7 +31,7 @@ export interface SectionProps {
 
 /** Card with a tinted title strip: the main grouping block on screens. */
 export function Section({ title, description, icon, action, footer, children, flush, style }: SectionProps) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   return (
     <View style={[{ backgroundColor: t.color.surface, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.color.line, overflow: 'hidden' }, shadow(1, isDark), style]}>
       {(title || action) && (
@@ -51,7 +51,7 @@ export function Section({ title, description, icon, action, footer, children, fl
 }
 
 export function Divider({ label, style }: { label?: string; style?: StyleProp<ViewStyle> }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   if (!label) return <View style={[{ height: 1, backgroundColor: t.color.line }, style]} />
   return (
     <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 10 }, style]}>
@@ -92,7 +92,7 @@ export interface TimelineItem {
 }
 
 export function Timeline({ items }: { items: TimelineItem[] }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const tone = useToneColors()
   return (
     <View>
@@ -122,7 +122,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
 
 /** Tappable list row: icon tile, title, subtitle, trailing content and chevron. */
 export function ListItem({ title, subtitle, icon, trailing, onPress, chevron = !!onPress, style }: { title: ReactNode; subtitle?: ReactNode; icon?: IconLike; trailing?: ReactNode; onPress?: () => void; chevron?: boolean; style?: StyleProp<ViewStyle> }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const body = (
     <>
       {icon && <IconTile icon={icon} size={36} />}

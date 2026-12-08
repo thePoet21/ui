@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { router } from 'expo-router'
 import { View } from 'react-native'
-import { AreaChart, BarList, Button, ChartCard, DonutChart, ListItem, PageHeader, Screen, Section, StatCard, StatGrid, StatusBadge, Text, Timeline } from '@kiln/native'
+import { AreaChart, BarList, Button, ChartCard, DonutChart, ListItem, PageHeader, Screen, Section, StatCard, StatGrid, StatusBadge, Text, Timeline } from '@thepoet21/native'
 import { activity, byDepartment, compactMoney, date, exportDefaults, money, monthlySeries, useInvoices } from '../../src/shared'
 
 const short = (n: number) => compactMoney(n).replace(/^\w+ /, '')

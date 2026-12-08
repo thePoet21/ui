@@ -19,15 +19,15 @@ import {
   rules,
   toast,
   useForm,
-  useKiln,
+  usePoet,
   type ColorMode,
   type IconTheme,
   type Density,
-  type KilnTheme,
+  type PoetTheme,
   type PresetName,
   type RadiusScale,
   type SidebarStyle,
-} from '@kiln/ui'
+} from '@thepoet21/ui'
 import { system, theme as baseTheme } from '../system.config'
 import { useAuth } from '../lib/auth'
 
@@ -40,20 +40,20 @@ const FONTS = [
 
 function ColorInput({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
   return (
-    <div className="kiln-field flex items-center gap-2 !py-0 !pl-1.5">
+    <div className="poet-field flex items-center gap-2 !py-0 !pl-1.5">
       <input type="color" value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className="size-7 cursor-pointer rounded border-0 bg-transparent p-0" />
-      <input value={value} onChange={(e) => onChange(e.target.value)} className="h-(--kiln-ctl-h) min-w-0 flex-1 bg-transparent font-mono text-sm uppercase outline-none" spellCheck={false} />
+      <input value={value} onChange={(e) => onChange(e.target.value)} className="h-(--poet-ctl-h) min-w-0 flex-1 bg-transparent font-mono text-sm uppercase outline-none" spellCheck={false} />
     </div>
   )
 }
 
 function ThemeEditor() {
-  const { theme, setTheme } = useKiln()
-  const set = (patch: Partial<KilnTheme>) => setTheme((t) => ({ ...t, ...patch }))
+  const { theme, setTheme } = usePoet()
+  const set = (patch: Partial<PoetTheme>) => setTheme((t) => ({ ...t, ...patch }))
 
-  const applyPreset = (name: PresetName) => setTheme({ ...(presets[name] as KilnTheme) })
+  const applyPreset = (name: PresetName) => setTheme({ ...(presets[name] as PoetTheme) })
 
-  const snippet = `export const theme: KilnTheme = ${JSON.stringify(theme, null, 2)}`
+  const snippet = `export const theme: PoetTheme = ${JSON.stringify(theme, null, 2)}`
 
   return (
     <Section
@@ -91,14 +91,14 @@ function ThemeEditor() {
       <FormSection title="Preset" description="Start from a look, then fine-tune.">
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {(Object.keys(presets) as PresetName[]).map((name) => {
-            const p = presets[name] as KilnTheme
+            const p = presets[name] as PoetTheme
             const active = theme.name === p.name
             return (
               <button
                 key={name}
                 type="button"
                 onClick={() => applyPreset(name)}
-                className={cn('kiln-focus flex items-center gap-3 rounded-box border p-3 text-left transition', active ? 'border-primary ring-1 ring-primary' : 'border-line hover:bg-subtle')}
+                className={cn('poet-focus flex items-center gap-3 rounded-box border p-3 text-left transition', active ? 'border-primary ring-1 ring-primary' : 'border-line hover:bg-subtle')}
               >
                 <span className="flex h-10 w-14 shrink-0 overflow-hidden rounded-md ring-1 ring-line">
                   <span className="w-4" style={{ background: p.sidebar === 'light' ? '#fff' : p.sidebarColors?.bg ?? (p.sidebar === 'brand' ? p.primary : '#0f172a') }} />
@@ -123,7 +123,7 @@ function ThemeEditor() {
       <FormSection title="Colours" description="Text colour on each is picked for contrast automatically.">
         <FormGrid>
           <Field label="Primary">
-            <ColorInput label="Primary colour" value={theme.primary} onChange={(v) => set({ primary: v, headerGradient: undefined })} />
+            <ColorInput label="Primary colour" value={theme.primary} onChange={(v) => set({ primary: v, header: undefined, headerGradient: undefined })} />
           </Field>
           <Field label="Accent">
             <ColorInput label="Accent colour" value={theme.secondary ?? '#f59e0b'} onChange={(v) => set({ secondary: v, secondaryFg: undefined })} />
@@ -210,7 +210,7 @@ function ThemeEditor() {
                 step={0.25}
                 value={theme.icons?.stroke ?? (theme.icons?.style === 'bold' ? 2.25 : 1.75)}
                 onChange={(e) => set({ icons: { ...theme.icons, stroke: Number(e.target.value) } })}
-                className="mt-2 w-full accent-[var(--kiln-primary)]"
+                className="mt-2 w-full accent-[var(--poet-primary)]"
                 aria-label="Icon line weight"
               />
             </Field>

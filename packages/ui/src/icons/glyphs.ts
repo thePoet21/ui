@@ -1,1 +1,1 @@
-export { glyphs, type Glyph, type IconCategory, type KilnIconName } from '@kiln/core'
+export { glyphs, type Glyph, type IconCategory, type PoetIconName } from '@thepoet21/core'

@@ -1,4 +1,4 @@
-import { Button, EmptyState } from '@kiln/ui'
+import { Button, EmptyState } from '@thepoet21/ui'
 
 export function NotFoundPage() {
   return (

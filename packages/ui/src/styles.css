@@ -1,11 +1,11 @@
 /*
- * Kiln UI — design tokens + Tailwind v4 theme mapping.
+ * thePoet21 UI — design tokens + Tailwind v4 theme mapping.
  *
  * Consumer usage (Tailwind v4 app):
  *   @import "tailwindcss";
- *   @import "@kiln/ui/styles.css";
+ *   @import "@thepoet21/ui/styles.css";
  *
- * Every colour/radius/size is a CSS variable (--kiln-*). <KilnProvider theme={...}>
+ * Every colour/radius/size is a CSS variable (--poet-*). <PoetProvider theme={...}>
  * writes the brand values at runtime; you can also override any variable in your
  * own CSS. Utilities like bg-primary, text-muted, border-line, rounded-card,
  * bg-primary/10 then follow the theme automatically.
@@ -14,220 +14,220 @@
 /* Let Tailwind find the classes used inside the pack's components. */
 @source "./";
 
-/* Class-based dark mode, toggled by KilnProvider (mode: light | dark | system). */
+/* Class-based dark mode, toggled by PoetProvider (mode: light | dark | system). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* Brand */
-  --kiln-primary: #4f46e5;
-  --kiln-primary-fg: #ffffff;
-  --kiln-primary-ink: var(--kiln-primary);
+  --poet-primary: #4f46e5;
+  --poet-primary-fg: #ffffff;
+  --poet-primary-ink: var(--poet-primary);
   /* Accent defaults to a lighter tone of primary; set theme.secondary to use a brand accent. */
-  --kiln-secondary: color-mix(in oklab, var(--kiln-primary) 22%, white);
-  --kiln-secondary-fg: color-mix(in oklab, var(--kiln-primary) 75%, black);
+  --poet-secondary: color-mix(in oklab, var(--poet-primary) 22%, white);
+  --poet-secondary-fg: color-mix(in oklab, var(--poet-primary) 75%, black);
 
   /* Surfaces & ink */
-  --kiln-canvas: #f5f6f8;
-  --kiln-surface: #ffffff;
-  --kiln-subtle: #f3f4f6;
-  --kiln-line: #e5e7eb;
-  --kiln-fg: #111827;
-  --kiln-muted: #6b7280;
+  --poet-canvas: #f5f6f8;
+  --poet-surface: #ffffff;
+  --poet-subtle: #f3f4f6;
+  --poet-line: #e5e7eb;
+  --poet-fg: #111827;
+  --poet-muted: #6b7280;
 
   /* Semantic (fill + readable ink) */
-  --kiln-success: #16a34a;
-  --kiln-success-ink: #166534;
-  --kiln-warning: #d97706;
-  --kiln-warning-ink: #92400e;
-  --kiln-danger: #dc2626;
-  --kiln-danger-ink: #991b1b;
-  --kiln-info: #0284c7;
-  --kiln-info-ink: #075985;
+  --poet-success: #16a34a;
+  --poet-success-ink: #166534;
+  --poet-warning: #d97706;
+  --poet-warning-ink: #92400e;
+  --poet-danger: #dc2626;
+  --poet-danger-ink: #991b1b;
+  --poet-info: #0284c7;
+  --poet-info-ink: #075985;
 
   /* Shape & density */
-  --kiln-radius: 0.5rem;
-  --kiln-radius-card: 1rem;
-  --kiln-radius-box: var(--kiln-radius);
-  --kiln-ctl-h: 2.5rem;
-  --kiln-font: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --kiln-font-display: var(--kiln-font);
+  --poet-radius: 0.5rem;
+  --poet-radius-card: 1rem;
+  --poet-radius-box: var(--poet-radius);
+  --poet-ctl-h: 2.5rem;
+  --poet-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --poet-font-display: var(--poet-font);
 
   /* Page header banner */
-  --kiln-header-from: var(--kiln-primary);
-  --kiln-header-to: color-mix(in oklab, var(--kiln-primary) 62%, black);
+  --poet-header-from: var(--poet-primary);
+  --poet-header-to: var(--poet-header-from);
 
   /* Sidebar (variant presets below; any of these can be overridden by the theme) */
-  --kiln-sidebar-bg: var(--kiln-surface);
-  --kiln-sidebar-fg: var(--kiln-muted);
-  --kiln-sidebar-strong: var(--kiln-fg);
-  --kiln-sidebar-hover: var(--kiln-subtle);
-  --kiln-sidebar-active-bg: var(--kiln-primary);
-  --kiln-sidebar-active-fg: var(--kiln-primary-fg);
-  --kiln-sidebar-section: color-mix(in oklab, var(--kiln-primary) 75%, var(--kiln-fg));
-  --kiln-sidebar-line: var(--kiln-line);
+  --poet-sidebar-bg: var(--poet-surface);
+  --poet-sidebar-fg: var(--poet-muted);
+  --poet-sidebar-strong: var(--poet-fg);
+  --poet-sidebar-hover: var(--poet-subtle);
+  --poet-sidebar-active-bg: var(--poet-primary);
+  --poet-sidebar-active-fg: var(--poet-primary-fg);
+  --poet-sidebar-section: color-mix(in oklab, var(--poet-primary) 75%, var(--poet-fg));
+  --poet-sidebar-line: var(--poet-line);
 
   /* Categorical chart palette — validated (CVD-safe, fixed order; never cycle past 8). */
-  --kiln-viz-1: #2a78d6;
-  --kiln-viz-2: #eb6834;
-  --kiln-viz-3: #1baf7a;
-  --kiln-viz-4: #eda100;
-  --kiln-viz-5: #e87ba4;
-  --kiln-viz-6: #008300;
-  --kiln-viz-7: #6250d6;
-  --kiln-viz-8: #e34948;
-  --kiln-viz-grid: #e5e7eb;
-  --kiln-viz-axis: #6b7280;
+  --poet-viz-1: #2a78d6;
+  --poet-viz-2: #eb6834;
+  --poet-viz-3: #1baf7a;
+  --poet-viz-4: #eda100;
+  --poet-viz-5: #e87ba4;
+  --poet-viz-6: #008300;
+  --poet-viz-7: #6250d6;
+  --poet-viz-8: #e34948;
+  --poet-viz-grid: #e5e7eb;
+  --poet-viz-axis: #6b7280;
 }
 
 .dark {
   color-scheme: dark;
   /* Primary as text needs more lightness on dark surfaces. */
-  --kiln-primary-ink: color-mix(in oklab, var(--kiln-primary) 62%, white);
-  --kiln-canvas: #0b0f17;
-  --kiln-surface: #121826;
-  --kiln-subtle: #1a2233;
-  --kiln-line: #263042;
-  --kiln-fg: #e6e9ef;
-  --kiln-muted: #94a3b8;
-  --kiln-success-ink: #6ee7a0;
-  --kiln-warning-ink: #fcd34d;
-  --kiln-danger-ink: #fca5a5;
-  --kiln-info-ink: #7dd3fc;
-  --kiln-viz-1: #3987e5;
-  --kiln-viz-2: #d95926;
-  --kiln-viz-3: #199e70;
-  --kiln-viz-4: #c98500;
-  --kiln-viz-5: #d55181;
-  --kiln-viz-6: #008300;
-  --kiln-viz-7: #9085e9;
-  --kiln-viz-8: #e66767;
-  --kiln-viz-grid: #263042;
-  --kiln-viz-axis: #94a3b8;
+  --poet-primary-ink: color-mix(in oklab, var(--poet-primary) 62%, white);
+  --poet-canvas: #0b0f17;
+  --poet-surface: #121826;
+  --poet-subtle: #1a2233;
+  --poet-line: #263042;
+  --poet-fg: #e6e9ef;
+  --poet-muted: #94a3b8;
+  --poet-success-ink: #6ee7a0;
+  --poet-warning-ink: #fcd34d;
+  --poet-danger-ink: #fca5a5;
+  --poet-info-ink: #7dd3fc;
+  --poet-viz-1: #3987e5;
+  --poet-viz-2: #d95926;
+  --poet-viz-3: #199e70;
+  --poet-viz-4: #c98500;
+  --poet-viz-5: #d55181;
+  --poet-viz-6: #008300;
+  --poet-viz-7: #9085e9;
+  --poet-viz-8: #e66767;
+  --poet-viz-grid: #263042;
+  --poet-viz-axis: #94a3b8;
 }
 
-/* Sidebar variants: <html data-kiln-sidebar="light|dark|brand"> (set by KilnProvider) */
-[data-kiln-sidebar="dark"] {
-  --kiln-sidebar-bg: #0f172a;
-  --kiln-sidebar-fg: rgb(255 255 255 / 0.72);
-  --kiln-sidebar-strong: #ffffff;
-  --kiln-sidebar-hover: rgb(255 255 255 / 0.08);
-  --kiln-sidebar-active-bg: var(--kiln-secondary);
-  --kiln-sidebar-active-fg: var(--kiln-secondary-fg);
-  --kiln-sidebar-section: rgb(255 255 255 / 0.45);
-  --kiln-sidebar-line: rgb(255 255 255 / 0.1);
+/* Sidebar variants: <html data-poet-sidebar="light|dark|brand"> (set by PoetProvider) */
+[data-poet-sidebar="dark"] {
+  --poet-sidebar-bg: #0f172a;
+  --poet-sidebar-fg: rgb(255 255 255 / 0.72);
+  --poet-sidebar-strong: #ffffff;
+  --poet-sidebar-hover: rgb(255 255 255 / 0.08);
+  --poet-sidebar-active-bg: var(--poet-secondary);
+  --poet-sidebar-active-fg: var(--poet-secondary-fg);
+  --poet-sidebar-section: rgb(255 255 255 / 0.45);
+  --poet-sidebar-line: rgb(255 255 255 / 0.1);
 }
-[data-kiln-sidebar="brand"] {
-  --kiln-sidebar-bg: color-mix(in oklab, var(--kiln-primary) 82%, black);
-  --kiln-sidebar-fg: rgb(255 255 255 / 0.75);
-  --kiln-sidebar-strong: #ffffff;
-  --kiln-sidebar-hover: rgb(255 255 255 / 0.1);
-  --kiln-sidebar-active-bg: rgb(255 255 255 / 0.95);
-  --kiln-sidebar-active-fg: color-mix(in oklab, var(--kiln-primary) 80%, black);
-  --kiln-sidebar-section: rgb(255 255 255 / 0.5);
-  --kiln-sidebar-line: rgb(255 255 255 / 0.12);
+[data-poet-sidebar="brand"] {
+  --poet-sidebar-bg: color-mix(in oklab, var(--poet-primary) 82%, black);
+  --poet-sidebar-fg: rgb(255 255 255 / 0.75);
+  --poet-sidebar-strong: #ffffff;
+  --poet-sidebar-hover: rgb(255 255 255 / 0.1);
+  --poet-sidebar-active-bg: rgb(255 255 255 / 0.95);
+  --poet-sidebar-active-fg: color-mix(in oklab, var(--poet-primary) 80%, black);
+  --poet-sidebar-section: rgb(255 255 255 / 0.5);
+  --poet-sidebar-line: rgb(255 255 255 / 0.12);
 }
 
 /* Density */
-[data-kiln-density="compact"] {
-  --kiln-ctl-h: 2.125rem;
+[data-poet-density="compact"] {
+  --poet-ctl-h: 2.125rem;
 }
 
 @theme inline {
-  --font-sans: var(--kiln-font);
-  --font-display: var(--kiln-font-display);
+  --font-sans: var(--poet-font);
+  --font-display: var(--poet-font-display);
 
-  --color-primary: var(--kiln-primary);
-  --color-primary-fg: var(--kiln-primary-fg);
-  --color-primary-ink: var(--kiln-primary-ink);
-  --color-primary-strong: color-mix(in oklab, var(--kiln-primary) 82%, black);
-  --color-secondary: var(--kiln-secondary);
-  --color-secondary-fg: var(--kiln-secondary-fg);
+  --color-primary: var(--poet-primary);
+  --color-primary-fg: var(--poet-primary-fg);
+  --color-primary-ink: var(--poet-primary-ink);
+  --color-primary-strong: color-mix(in oklab, var(--poet-primary) 82%, black);
+  --color-secondary: var(--poet-secondary);
+  --color-secondary-fg: var(--poet-secondary-fg);
 
-  --color-canvas: var(--kiln-canvas);
-  --color-surface: var(--kiln-surface);
-  --color-subtle: var(--kiln-subtle);
-  --color-line: var(--kiln-line);
-  --color-fg: var(--kiln-fg);
-  --color-muted: var(--kiln-muted);
+  --color-canvas: var(--poet-canvas);
+  --color-surface: var(--poet-surface);
+  --color-subtle: var(--poet-subtle);
+  --color-line: var(--poet-line);
+  --color-fg: var(--poet-fg);
+  --color-muted: var(--poet-muted);
 
-  --color-success: var(--kiln-success);
-  --color-success-ink: var(--kiln-success-ink);
-  --color-warning: var(--kiln-warning);
-  --color-warning-ink: var(--kiln-warning-ink);
-  --color-danger: var(--kiln-danger);
-  --color-danger-ink: var(--kiln-danger-ink);
-  --color-info: var(--kiln-info);
-  --color-info-ink: var(--kiln-info-ink);
+  --color-success: var(--poet-success);
+  --color-success-ink: var(--poet-success-ink);
+  --color-warning: var(--poet-warning);
+  --color-warning-ink: var(--poet-warning-ink);
+  --color-danger: var(--poet-danger);
+  --color-danger-ink: var(--poet-danger-ink);
+  --color-info: var(--poet-info);
+  --color-info-ink: var(--poet-info-ink);
 
-  --color-sidebar: var(--kiln-sidebar-bg);
-  --color-sidebar-fg: var(--kiln-sidebar-fg);
-  --color-sidebar-strong: var(--kiln-sidebar-strong);
-  --color-sidebar-hover: var(--kiln-sidebar-hover);
-  --color-sidebar-active: var(--kiln-sidebar-active-bg);
-  --color-sidebar-active-fg: var(--kiln-sidebar-active-fg);
-  --color-sidebar-section: var(--kiln-sidebar-section);
-  --color-sidebar-line: var(--kiln-sidebar-line);
+  --color-sidebar: var(--poet-sidebar-bg);
+  --color-sidebar-fg: var(--poet-sidebar-fg);
+  --color-sidebar-strong: var(--poet-sidebar-strong);
+  --color-sidebar-hover: var(--poet-sidebar-hover);
+  --color-sidebar-active: var(--poet-sidebar-active-bg);
+  --color-sidebar-active-fg: var(--poet-sidebar-active-fg);
+  --color-sidebar-section: var(--poet-sidebar-section);
+  --color-sidebar-line: var(--poet-sidebar-line);
 
-  --radius-ctl: var(--kiln-radius);
-  --radius-card: var(--kiln-radius-card);
-  --radius-box: var(--kiln-radius-box);
+  --radius-ctl: var(--poet-radius);
+  --radius-card: var(--poet-radius-card);
+  --radius-box: var(--poet-radius-box);
 
-  --animate-kiln-fade: kiln-fade 160ms ease-out;
-  --animate-kiln-pop: kiln-pop 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
-  --animate-kiln-slide-left: kiln-slide-left 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --animate-kiln-slide-up: kiln-slide-up 200ms ease-out;
+  --animate-poet-fade: poet-fade 160ms ease-out;
+  --animate-poet-pop: poet-pop 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-poet-slide-left: poet-slide-left 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-poet-slide-up: poet-slide-up 200ms ease-out;
 }
 
-@keyframes kiln-fade {
+@keyframes poet-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes kiln-pop {
+@keyframes poet-pop {
   from { opacity: 0; transform: translateY(6px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
-@keyframes kiln-slide-left {
+@keyframes poet-slide-left {
   from { transform: translateX(100%); }
   to { transform: none; }
 }
-@keyframes kiln-slide-up {
+@keyframes poet-slide-up {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 
 /* Icons: weight, style and accent are theme-driven. */
-.kiln-icon {
-  stroke-width: var(--kiln-icon-stroke, 1.75);
+.poet-icon {
+  stroke-width: var(--poet-icon-stroke, 1.75);
 }
-.kiln-icon .ki-accent {
+.poet-icon .ki-accent {
   display: none;
   stroke: none;
-  fill: var(--kiln-icon-accent, currentColor);
-  opacity: var(--kiln-icon-accent-opacity, 0.2);
+  fill: var(--poet-icon-accent, currentColor);
+  opacity: var(--poet-icon-accent-opacity, 0.2);
 }
-:root:not([data-kiln-icons]) .kiln-icon .ki-accent,
-[data-kiln-icons="duotone"] .kiln-icon .ki-accent {
+:root:not([data-poet-icons]) .poet-icon .ki-accent,
+[data-poet-icons="duotone"] .poet-icon .ki-accent {
   display: inline;
 }
-[data-kiln-icons="bold"] .kiln-icon {
-  stroke-width: var(--kiln-icon-stroke, 2.25);
+[data-poet-icons="bold"] .poet-icon {
+  stroke-width: var(--poet-icon-stroke, 2.25);
 }
 
 @layer base {
   html {
-    font-family: var(--kiln-font);
+    font-family: var(--poet-font);
   }
   body {
-    background: var(--kiln-canvas);
-    color: var(--kiln-fg);
+    background: var(--poet-canvas);
+    color: var(--poet-fg);
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: color-mix(in oklab, var(--kiln-primary) 25%, transparent);
+    background: color-mix(in oklab, var(--poet-primary) 25%, transparent);
   }
 }
 
-@utility kiln-scroll {
+@utility poet-scroll {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in oklab, currentColor 22%, transparent) transparent;
 }
@@ -240,53 +240,53 @@
 }
 
 /* The single text-field look: hover, focus ring, invalid and disabled states. */
-@utility kiln-field {
+@utility poet-field {
   display: block;
   width: 100%;
-  min-height: var(--kiln-ctl-h);
-  border-radius: var(--kiln-radius);
-  border: 1px solid var(--kiln-line);
-  background: var(--kiln-surface);
-  color: var(--kiln-fg);
+  min-height: var(--poet-ctl-h);
+  border-radius: var(--poet-radius);
+  border: 1px solid var(--poet-line);
+  background: var(--poet-surface);
+  color: var(--poet-fg);
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
   transition: border-color 120ms, box-shadow 120ms;
   outline: none;
   &::placeholder {
-    color: color-mix(in oklab, var(--kiln-muted) 75%, transparent);
+    color: color-mix(in oklab, var(--poet-muted) 75%, transparent);
   }
   &:hover {
-    border-color: color-mix(in oklab, var(--kiln-line) 50%, var(--kiln-muted));
+    border-color: color-mix(in oklab, var(--poet-line) 50%, var(--poet-muted));
   }
   &:focus,
   &:focus-within {
-    border-color: var(--kiln-primary);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--kiln-primary) 22%, transparent);
+    border-color: var(--poet-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--poet-primary) 22%, transparent);
   }
   &[aria-invalid="true"] {
-    border-color: var(--kiln-danger);
+    border-color: var(--poet-danger);
   }
   &[aria-invalid="true"]:focus {
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--kiln-danger) 22%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--poet-danger) 22%, transparent);
   }
   &:disabled,
   &[aria-disabled="true"] {
     cursor: not-allowed;
     opacity: 0.6;
-    background: var(--kiln-subtle);
+    background: var(--poet-subtle);
   }
 }
 
-@utility kiln-focus {
+@utility poet-focus {
   outline: none;
   &:focus-visible {
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--kiln-primary) 35%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--poet-primary) 35%, transparent);
   }
 }
 
 @media print {
-  [data-kiln-print="hide"] {
+  [data-poet-print="hide"] {
     display: none !important;
   }
 }

@@ -15,15 +15,15 @@ import {
   weekdayLabels,
   type DateRange,
   type ISODate,
-} from '@kiln/core'
+} from '@thepoet21/core'
 import { Button } from '../Button'
 import { Icon } from '../Icon'
 import { Text } from '../Text'
-import { useKiln } from '../theme'
+import { usePoet } from '../theme'
 import { Sheet } from '../overlay/Sheet'
 import { useField, useFieldBox } from './Field'
 
-export { toISODate, fromISODate, rangePresets, formatRange, type DateRange, type ISODate } from '@kiln/core'
+export { toISODate, fromISODate, rangePresets, formatRange, type DateRange, type ISODate } from '@thepoet21/core'
 
 interface CalendarProps {
   month: Date
@@ -42,7 +42,7 @@ interface CalendarProps {
 
 /** Month grid used by DatePicker and DateRangePicker. */
 export function Calendar({ month, onMonthChange, selected, range, onPick, min, max, isDisabled, weekStartsOn = 1, locale = 'en-GB', jumpers }: CalendarProps) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   const [jump, setJump] = useState(false)
   const days = monthGrid(month, weekStartsOn)
@@ -152,7 +152,7 @@ interface Common {
 }
 
 function Trigger({ text, placeholder, open, disabled, onPress, onClear }: { text?: string; placeholder: string; open: boolean; disabled?: boolean; onPress: () => void; onClear?: () => void }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const f = useField()
   const box = useFieldBox(open, disabled)
   return (
@@ -211,7 +211,7 @@ export interface DateRangePickerProps extends Common {
 
 /** Date range with quick presets and a calendar, in a bottom sheet. */
 export function DateRangePicker({ value, onChange, min, max, isDisabled, placeholder = 'Select dates', disabled, clearable = true, locale = 'en-GB', weekStartsOn = 1, format = { day: 'numeric', month: 'short', year: 'numeric' }, presets, title }: DateRangePickerProps) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const f = useField()
   const quick = useMemo(() => (presets === false ? [] : (presets ?? rangePresets(weekStartsOn))), [presets, weekStartsOn])
   const [open, setOpen] = useState(false)

@@ -1,11 +1,11 @@
 import { createContext, forwardRef, useContext, useState, type ComponentRef, type ReactNode } from 'react'
 import { Pressable, Switch as RNSwitch, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native'
-import { alpha } from '@kiln/core'
+import { alpha } from '@thepoet21/core'
 import { Icon, renderIcon, type IconLike } from '../Icon'
 import { Text } from '../Text'
-import { controlHeight, font, useKiln } from '../theme'
+import { controlHeight, font, usePoet } from '../theme'
 
-export { useForm, rules, type Rules, type Validator } from '@kiln/core'
+export { useForm, rules, type Rules, type Validator } from '@thepoet21/core'
 
 interface FieldCtx {
   invalid: boolean
@@ -57,7 +57,7 @@ export function FormGrid({ children, gap = 16 }: { children: ReactNode; gap?: nu
 
 /** Shared look for text-like controls (inputs, select triggers, date triggers). */
 export function useFieldBox(focused: boolean, disabled?: boolean, multiline?: boolean) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const f = useField()
   const c = t.color
   return {
@@ -86,7 +86,7 @@ export interface InputProps extends Omit<TextInputProps, 'style'> {
 }
 
 export const Input = forwardRef<ComponentRef<typeof TextInput>, InputProps>(function Input({ icon, prefix, suffix, onClear, disabled, style, multiline, onFocus, onBlur, value, ...rest }, ref) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const f = useField()
   const [focused, setFocused] = useState(false)
   const box = useFieldBox(focused, disabled, multiline)
@@ -121,7 +121,7 @@ export const Textarea = forwardRef<ComponentRef<typeof TextInput>, InputProps>(f
 })
 
 export function Checkbox({ checked, onChange, label, description, disabled }: { checked: boolean; onChange: (v: boolean) => void; label?: ReactNode; description?: ReactNode; disabled?: boolean }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   return (
     <Pressable onPress={() => onChange(!checked)} disabled={disabled} accessibilityRole="checkbox" accessibilityState={{ checked, disabled }} hitSlop={6} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start', opacity: disabled ? 0.5 : 1 }}>
@@ -146,7 +146,7 @@ export interface RadioOption<V extends string> {
 }
 
 export function RadioGroup<V extends string>({ value, onChange, options, variant = 'list' }: { value: V | undefined; onChange: (v: V) => void; options: RadioOption<V>[]; variant?: 'list' | 'cards' }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   return (
     <View accessibilityRole="radiogroup" style={{ gap: variant === 'cards' ? 8 : 12 }}>
@@ -179,7 +179,7 @@ export function RadioGroup<V extends string>({ value, onChange, options, variant
 }
 
 export function Switch({ checked, onChange, label, description, disabled }: { checked: boolean; onChange: (v: boolean) => void; label?: ReactNode; description?: ReactNode; disabled?: boolean }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const sw = (
     <RNSwitch
       value={checked}

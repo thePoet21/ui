@@ -3,13 +3,13 @@ import { StatusBar } from 'expo-status-bar'
 import { ThemeProvider } from 'expo-router'
 import { Stack } from 'expo-router/stack'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
-import { KilnProvider, navigationTheme, screenOptions, useKiln, type KilnTheme } from '@kiln/native'
-import { kilnExporter } from '@kiln/native/export'
+import { PoetProvider, navigationTheme, screenOptions, usePoet, type PoetTheme } from '@thepoet21/native'
+import { poetExporter } from '@thepoet21/native/export'
 import { theme as baseTheme } from '../src/shared'
 
-/** Navigation styled from the same Kiln theme as the web app. */
+/** Navigation styled from the same Poet theme as the web app. */
 function Navigator() {
-  const { tokens, isDark } = useKiln()
+  const { tokens, isDark } = usePoet()
   const opts = screenOptions(tokens)
   return (
     <ThemeProvider value={navigationTheme(tokens)}>
@@ -25,12 +25,12 @@ function Navigator() {
 
 export default function RootLayout() {
   // Runtime theme changes from Settings live here; persist with AsyncStorage/SecureStore if you like.
-  const [theme] = useState<KilnTheme>(baseTheme)
+  const [theme] = useState<PoetTheme>(baseTheme)
   return (
     <SafeAreaProvider>
-      <KilnProvider theme={theme} exporter={kilnExporter}>
+      <PoetProvider theme={theme} exporter={poetExporter}>
         <Navigator />
-      </KilnProvider>
+      </PoetProvider>
     </SafeAreaProvider>
   )
 }

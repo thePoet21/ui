@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 import { Image, View, type StyleProp, type ViewStyle } from 'react-native'
-import { alpha, fmt, statusMeta, type Tone } from '@kiln/core'
+import { alpha, fmt, statusMeta, type Tone } from '@thepoet21/core'
 import { Icon, renderIcon, type IconLike } from './Icon'
 import { Text } from './Text'
-import { font, useKiln } from './theme'
+import { font, usePoet } from './theme'
 
-export { registerStatuses, statusMeta, type StatusDef, type Tone } from '@kiln/core'
+export { registerStatuses, statusMeta, type StatusDef, type Tone } from '@thepoet21/core'
 
 export function useToneColors() {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const c = t.color
   return (tone: Tone) =>
     ({
@@ -32,7 +32,7 @@ export interface BadgeProps {
 }
 
 export function Badge({ children, tone = 'neutral', variant = 'soft', icon, dot, size = 'sm', style }: BadgeProps) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const tc = useToneColors()(tone)
   const fg = variant === 'solid' ? '#ffffff' : variant === 'outline' ? t.color.fg : tc.ink
   return (
@@ -75,7 +75,7 @@ export function StatusBadge({ status, label, size, style }: { status: string; la
 const AV = { xs: 24, sm: 32, md: 40, lg: 48, xl: 64 }
 
 export function Avatar({ name, src, size = 'md', status, style }: { name: string; src?: string; size?: keyof typeof AV; status?: 'online' | 'away' | 'offline'; style?: StyleProp<ViewStyle> }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const tone = useToneColors()
   const tints: Tone[] = ['primary', 'success', 'info', 'warning', 'danger']
   const tc = tone(tints[[...name].reduce((a, ch) => a + ch.charCodeAt(0), 0) % tints.length])
@@ -109,7 +109,7 @@ export function Avatar({ name, src, size = 'md', status, style }: { name: string
 }
 
 export function AvatarGroup({ names, max = 4, size = 'sm' }: { names: string[]; max?: number; size?: keyof typeof AV }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const shown = names.slice(0, max)
   const rest = names.length - shown.length
   const d = AV[size]
@@ -133,7 +133,7 @@ export function AvatarGroup({ names, max = 4, size = 'sm' }: { names: string[]; 
 
 /** Small round icon tile used in headers, list rows and stat cards. */
 export function IconTile({ icon, tone = 'primary', size = 36 }: { icon: IconLike; tone?: Tone; size?: number }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const tc = useToneColors()(tone)
   return (
     <View style={{ width: size, height: size, borderRadius: Math.min(t.radius.box, size / 2), backgroundColor: tc.soft, alignItems: 'center', justifyContent: 'center' }}>

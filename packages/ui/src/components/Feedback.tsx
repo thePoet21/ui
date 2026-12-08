@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import { useId, type HTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../lib/cn'
 import { AlertTriangle, CheckCircle, InboxIcon, InfoIcon, XCircle, XIcon } from '../icons'
 import { renderIcon, type IconLike } from './Button'
@@ -60,7 +60,7 @@ export function Alert({ tone = 'info', title, children, icon, action, onDismiss,
         {action && <div className="mt-3 flex flex-wrap gap-2">{action}</div>}
       </div>
       {onDismiss && (
-        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="kiln-focus -m-1 grid size-7 shrink-0 place-items-center rounded-md opacity-70 hover:bg-black/5 hover:opacity-100">
+        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="poet-focus -m-1 grid size-7 shrink-0 place-items-center rounded-md opacity-70 hover:bg-black/5 hover:opacity-100">
           <XIcon size={14} />
         </button>
       )}
@@ -109,21 +109,26 @@ export interface ProgressProps {
   showValue?: boolean
   size?: 'sm' | 'md'
   className?: string
+  /** Name for screen readers when there is no visible `label`. */
+  'aria-label'?: string
 }
 
-export function Progress({ value, max = 100, tone = 'primary', thresholds, label, showValue, size = 'md', className }: ProgressProps) {
+export function Progress({ value, max = 100, tone = 'primary', thresholds, label, showValue, size = 'md', className, 'aria-label': ariaLabel }: ProgressProps) {
+  const labelId = useId()
   const pct = Math.max(0, Math.min(100, (value / max) * 100))
   const t: Tone = thresholds ? (pct >= thresholds.good ? 'success' : pct >= thresholds.warn ? 'warning' : 'danger') : tone
   return (
     <div className={className}>
       {(label || showValue) && (
         <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
-          <span className="font-medium text-fg">{label}</span>
+          <span id={labelId} className="font-medium text-fg">{label}</span>
           {showValue && <span className="tabular-nums text-muted">{Math.round(pct)}%</span>}
         </div>
       )}
       <div
         role="progressbar"
+        aria-labelledby={label && !ariaLabel ? labelId : undefined}
+        aria-label={ariaLabel ?? (label ? undefined : 'Progress')}
         aria-valuenow={Math.round(pct)}
         aria-valuemin={0}
         aria-valuemax={100}

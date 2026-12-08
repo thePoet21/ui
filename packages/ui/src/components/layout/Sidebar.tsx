@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { ChevronDown, SearchIcon } from '../../icons'
-import { KLink, useKilnOptional } from '../../theme/KilnProvider'
+import { KLink, usePoetOptional } from '../../theme/PoetProvider'
 import { renderIcon, type IconLike } from '../Button'
 
 export interface NavItem {
@@ -58,7 +58,7 @@ export function BrandMark({ brand, collapsed, className }: { brand: Brand; colla
     </span>
   )
   return brand.href ? (
-    <KLink href={brand.href} className="kiln-focus block rounded-ctl">
+    <KLink href={brand.href} className="poet-focus block rounded-ctl">
       {inner}
     </KLink>
   ) : (
@@ -85,7 +85,7 @@ function Item({ item, active, collapsed, depth = 0, onNavigate }: { item: NavIte
   const [open, setOpen] = useState(childActive)
   const isActive = active === item.href
   const base = cn(
-    'kiln-focus group relative flex w-full items-center gap-3 rounded-ctl text-sm font-medium transition',
+    'poet-focus group relative flex w-full items-center gap-3 rounded-ctl text-sm font-medium transition',
     collapsed ? 'justify-center p-2.5' : depth ? 'py-1.5 pl-10 pr-3 text-[13px]' : 'px-3 py-2',
     isActive ? 'bg-sidebar-active text-sidebar-active-fg shadow-sm' : 'text-sidebar-fg hover:bg-sidebar-hover hover:text-sidebar-strong',
   )
@@ -143,8 +143,8 @@ export interface SidebarProps {
 
 /** Grouped navigation sidebar. Colours follow the theme's sidebar style (light / dark / brand). */
 export function Sidebar({ brand, nav, header, footer, searchable, collapsed, currentPath, onNavigate, className }: SidebarProps) {
-  const kiln = useKilnOptional()
-  const path = currentPath ?? kiln?.currentPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
+  const poet = usePoetOptional()
+  const path = currentPath ?? poet?.currentPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
   const [q, setQ] = useState('')
   const active = useMemo(() => activeHref(nav, path), [nav, path])
 
@@ -178,7 +178,7 @@ export function Sidebar({ brand, nav, header, footer, searchable, collapsed, cur
           </label>
         )}
       </div>
-      <nav className={cn('kiln-scroll min-h-0 flex-1 space-y-5 overflow-y-auto pb-4', collapsed ? 'px-2' : 'px-3')} aria-label="Main">
+      <nav className={cn('poet-scroll min-h-0 flex-1 space-y-5 overflow-y-auto pb-4', collapsed ? 'px-2' : 'px-3')} aria-label="Main">
         {groups.map((g, i) => (
           <div key={g.title ?? i}>
             {g.title && !collapsed && <p className="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-wider text-sidebar-section">{g.title}</p>}

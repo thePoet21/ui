@@ -1,10 +1,35 @@
 {
-  "name": "@kiln/core",
-  "version": "0.1.0",
-  "description": "Platform-free core of Kiln UI: theme tokens, presets, icon drawings, formatters, statuses, form state, dates and Excel/PDF builders. Shared by @kiln/ui (web) and @kiln/native (React Native / Expo).",
+  "name": "@thepoet21/core",
+  "version": "0.2.0",
+  "description": "Platform-free core of thePoet21 UI: theme tokens, presets, icon drawings, formatters, statuses, form state, dates and Excel/PDF builders. Shared by @thepoet21/ui (web) and @thepoet21/native (React Native / Expo).",
+  "license": "MIT",
+  "author": "thePoet21 (https://github.com/thePoet21)",
+  "homepage": "https://github.com/thePoet21/ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thePoet21/ui.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/thePoet21/ui/issues"
+  },
+  "keywords": [
+    "theme",
+    "design-tokens",
+    "icons",
+    "excel",
+    "xlsx",
+    "pdf",
+    "forms"
+  ],
   "type": "module",
   "sideEffects": false,
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "main": "./dist/index.js",
   "react-native": "./src/index.ts",
   "types": "./dist/types/index.d.ts",
@@ -31,5 +56,8 @@
     "react": "19.3.0",
     "typescript": "~6.0.2",
     "vite": "^8.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

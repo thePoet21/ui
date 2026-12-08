@@ -1,14 +1,38 @@
 {
-  "name": "@kiln/ui",
-  "version": "0.1.0",
+  "name": "@thepoet21/ui",
+  "version": "0.2.0",
   "description": "Reusable React + Tailwind v4 admin UI pack: layout shell, forms, tables, modals, analytics.",
+  "license": "MIT",
+  "author": "thePoet21 (https://github.com/thePoet21)",
+  "homepage": "https://github.com/thePoet21/ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thePoet21/ui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/thePoet21/ui/issues"
+  },
+  "keywords": [
+    "react",
+    "tailwind",
+    "tailwindcss",
+    "ui",
+    "components",
+    "admin",
+    "dashboard",
+    "datatable",
+    "website"
+  ],
   "type": "module",
   "sideEffects": [
     "**/*.css"
   ],
   "files": [
     "dist",
-    "src"
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "types": "./dist/types/index.d.ts",
@@ -19,7 +43,7 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./src/styles.css",
-    "./standalone.css": "./dist/kiln.css"
+    "./standalone.css": "./dist/standalone.css"
   },
   "scripts": {
     "build": "vite build && vite build -c vite.css.config.ts && tsc -p tsconfig.build.json",
@@ -44,7 +68,7 @@
     }
   },
   "dependencies": {
-    "@kiln/core": "*",
+    "@thepoet21/core": "^0.2.0",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.4.0"
   },
@@ -61,5 +85,8 @@
     "vite": "^8.3.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

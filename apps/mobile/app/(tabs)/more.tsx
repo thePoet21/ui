@@ -1,12 +1,12 @@
 import { router } from 'expo-router'
 import { Pressable, View } from 'react-native'
-import { Avatar, Icon, NavList, Screen, Section, Switch, Tabs, Text, presets, useKiln, type KilnTheme, type PresetName } from '@kiln/native'
+import { Avatar, Icon, NavList, Screen, Section, Switch, Tabs, Text, presets, usePoet, type PoetTheme, type PresetName } from '@thepoet21/native'
 import { nav, system } from '../../src/shared'
 
 /** "More" tab: the web sidebar's navigation (same config) plus appearance settings. */
 export default function More() {
-  const { theme, setTheme, tokens, isDark } = useKiln()
-  const set = (patch: Partial<KilnTheme>) => setTheme((t) => ({ ...t, ...patch }))
+  const { theme, setTheme, tokens, isDark } = usePoet()
+  const set = (patch: Partial<PoetTheme>) => setTheme((t) => ({ ...t, ...patch }))
   const go = (href: string) => {
     const map: Record<string, string> = { '/': '/', '/invoices': '/invoices', '/reports': '/reports' }
     if (map[href]) router.push(map[href] as never)
@@ -31,7 +31,7 @@ export default function More() {
         <Text variant="overline" tone="muted">Preset</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8, marginBottom: 16 }}>
           {(Object.keys(presets) as PresetName[]).map((name) => {
-            const p = presets[name] as KilnTheme
+            const p = presets[name] as PoetTheme
             const on = theme.name === p.name
             return (
               <Pressable key={name} onPress={() => setTheme({ ...p, mode: theme.mode })} accessibilityRole="button" accessibilityState={{ selected: on }} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8, borderRadius: tokens.radius.box, borderWidth: on ? 1.5 : 1, borderColor: on ? tokens.color.primary : tokens.color.line }}>

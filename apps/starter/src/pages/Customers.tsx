@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Avatar, Card, DataTable, Page, PageHeader, StatusBadge, Tabs, type Column, Icon } from '@kiln/ui'
+import { Avatar, Card, DataTable, Page, PageHeader, StatusBadge, Tabs, type Column, Icon } from '@thepoet21/ui'
 import { useCustomers, type Customer } from '../data/mock'
 import { exportDefaults, money } from '../lib/money'
 

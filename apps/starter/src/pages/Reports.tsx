@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { BarChart, ChartCard, ExportMenu, Field, FilterBar, LineChart, Page, PageHeader, Section, SelectMenu, StatCard, StatGrid, fmt, Icon } from '@kiln/ui'
+import { BarChart, ChartCard, ExportMenu, Field, FilterBar, LineChart, Page, PageHeader, Section, SelectMenu, StatCard, StatGrid, fmt, Icon } from '@thepoet21/ui'
 import { byDepartment, departments, monthlySeries, useInvoices, type Invoice } from '../data/mock'
 import { compactMoney, exportDefaults, money } from '../lib/money'
 

@@ -1,5 +1,5 @@
 import { Navigate, useNavigate } from 'react-router-dom'
-import { Alert, AuthLayout, Button, Checkbox, Field, Input, rules, toast, useForm } from '@kiln/ui'
+import { Alert, AuthLayout, Button, Checkbox, Field, Input, rules, toast, useForm } from '@thepoet21/ui'
 import { system } from '../system.config'
 import { useAuth } from '../lib/auth'
 

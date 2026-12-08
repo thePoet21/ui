@@ -1,26 +1,26 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { StyleSheet, useColorScheme, View } from 'react-native'
-import { presets, resolveTokens, type KilnTheme } from '@kiln/core'
-import { KilnContext, type KilnContextValue, type KilnExporter } from './theme'
+import { presets, resolveTokens, type PoetTheme } from '@thepoet21/core'
+import { PoetContext, type PoetContextValue, type PoetExporter } from './theme'
 import { ToastHost } from './overlay/Toast'
 import { ConfirmHost } from './overlay/Confirm'
 
-export interface KilnProviderProps {
+export interface PoetProviderProps {
   children: ReactNode
   /** The same theme object your web system uses. */
-  theme?: KilnTheme
-  /** Excel/PDF engine: `import { kilnExporter } from '@kiln/native/export'`. */
-  exporter?: KilnExporter
+  theme?: PoetTheme
+  /** Excel/PDF engine: `import { poetExporter } from '@thepoet21/native/export'`. */
+  exporter?: PoetExporter
   /** Called when the theme changes at runtime (persist it with AsyncStorage/SecureStore). */
-  onThemeChange?: (theme: KilnTheme) => void
+  onThemeChange?: (theme: PoetTheme) => void
 }
 
 /**
  * Root provider for native apps: resolves the theme for the device colour mode,
  * and mounts toasts + confirm dialogs. Wrap your app once (inside SafeAreaProvider).
  */
-export function KilnProvider({ children, theme: initial = presets.default, exporter, onThemeChange }: KilnProviderProps) {
-  const [theme, setThemeState] = useState<KilnTheme>(initial)
+export function PoetProvider({ children, theme: initial = presets.default, exporter, onThemeChange }: PoetProviderProps) {
+  const [theme, setThemeState] = useState<PoetTheme>(initial)
   const initialKey = JSON.stringify(initial)
   const [seen, setSeen] = useState(initialKey)
   if (seen !== initialKey) {
@@ -32,7 +32,7 @@ export function KilnProvider({ children, theme: initial = presets.default, expor
   const isDark = mode === 'dark' || (mode === 'system' && scheme === 'dark')
   const tokens = useMemo(() => resolveTokens(theme, isDark), [theme, isDark])
 
-  const value = useMemo<KilnContextValue>(
+  const value = useMemo<PoetContextValue>(
     () => ({
       theme,
       tokens,
@@ -49,13 +49,13 @@ export function KilnProvider({ children, theme: initial = presets.default, expor
   )
 
   return (
-    <KilnContext.Provider value={value}>
+    <PoetContext.Provider value={value}>
       <View style={[StyleSheet.absoluteFill, { backgroundColor: tokens.color.canvas }]}>
         {children}
         <ConfirmHost />
         <ToastHost />
       </View>
-    </KilnContext.Provider>
+    </PoetContext.Provider>
   )
 }
 

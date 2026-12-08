@@ -1,6 +1,6 @@
 /**
- * Theme model shared by web (@kiln/ui → CSS variables) and native
- * (@kiln/native → resolved colour tokens). A system writes one KilnTheme in
+ * Theme model shared by web (@thepoet21/ui → CSS variables) and native
+ * (@thepoet21/native → resolved colour tokens). A system writes one PoetTheme in
  * its config and both platforms follow it.
  */
 
@@ -32,7 +32,7 @@ export interface NativeFonts {
  * Everything a system customises. Only `primary` is required; the rest falls back
  * to sensible defaults derived from it.
  */
-export interface KilnTheme {
+export interface PoetTheme {
   /** Display name (used by theme pickers). */
   name?: string
   primary: string
@@ -45,7 +45,9 @@ export interface KilnTheme {
   sidebar?: SidebarStyle
   /** Fine-tune sidebar colours beyond the preset style. */
   sidebarColors?: Partial<{ bg: string; fg: string; strong: string; hover: string; activeBg: string; activeFg: string; section: string; line: string }>
-  /** Page-header banner gradient [from, to]. Defaults to primary → darker primary. */
+  /** Page-header banner colour (solid). Defaults to primary. */
+  header?: string
+  /** Opt-in: page-header banner gradient [from, to] instead of a solid colour. */
   headerGradient?: [string, string]
   radius?: RadiusScale
   density?: Density
@@ -120,7 +122,7 @@ export function readableOn(hex: string, dark = '#0b0f17', light = '#ffffff') {
 /* ------------------------------------------------------------------ */
 /* Resolved tokens: every colour/size a component needs, as real values. */
 
-export interface KilnTokens {
+export interface PoetTokens {
   dark: boolean
   color: {
     primary: string
@@ -167,8 +169,8 @@ const DARK = {
   viz: ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767'], grid: '#263042', axis: '#94a3b8',
 }
 
-/** Turns a theme into concrete tokens for one colour mode. Used by @kiln/native. */
-export function resolveTokens(theme: KilnTheme, dark: boolean): KilnTokens {
+/** Turns a theme into concrete tokens for one colour mode. Used by @thepoet21/native. */
+export function resolveTokens(theme: PoetTheme, dark: boolean): PoetTokens {
   const base = dark ? DARK : LIGHT
   const p = theme.primary
   const secondary = theme.secondary ?? mix(p, '#ffffff', 0.78)
@@ -210,8 +212,8 @@ export function resolveTokens(theme: KilnTheme, dark: boolean): KilnTokens {
       dangerInk: base.dangerInk,
       info: '#0284c7',
       infoInk: base.infoInk,
-      headerFrom: theme.headerGradient?.[0] ?? p,
-      headerTo: theme.headerGradient?.[1] ?? mix(p, '#000000', 0.38),
+      headerFrom: theme.headerGradient?.[0] ?? theme.header ?? p,
+      headerTo: theme.headerGradient?.[1] ?? theme.header ?? p,
       overlay: 'rgba(0,0,0,0.45)',
       sidebar: { ...sidebar, ...theme.sidebarColors },
     },
@@ -230,7 +232,7 @@ export function resolveTokens(theme: KilnTheme, dark: boolean): KilnTokens {
 
 /** Ready-made looks. Spread one and override: `{ ...presets.default, primary: '#0f766e' }`. */
 export const presets = {
-  /** Neutral indigo default. */
+  /** Neutral indigo, light sidebar. */
   default: {
     name: 'Default',
     primary: '#4f46e5',
@@ -238,21 +240,20 @@ export const presets = {
     radius: 'md',
     font: '"Inter", ui-sans-serif, system-ui, sans-serif',
   },
-  /** Corporate ERP look (Newpbm): white sidebar, solid blue active item, blue gradient headers, orange accent. */
-  pbm: {
-    name: 'PBM Corporate',
+  /** Business / ERP look: white sidebar, ocean blue with an amber accent, soft blue canvas. */
+  corporate: {
+    name: 'Corporate',
     primary: '#1782ae',
     secondary: '#ffa630',
     sidebar: 'light',
     radius: 'md',
     font: '"Open Sans", ui-sans-serif, system-ui, sans-serif',
-    headerGradient: ['#1782ae', '#126891'],
     canvas: '#f3f8fb',
     icons: { style: 'duotone' },
   },
-  /** Marketplace look (YEFFA/AGRA): deep-green sidebar, lime active pill, rounded cards, Poppins headings. */
-  marketplace: {
-    name: 'Marketplace',
+  /** Deep-green sidebar, lime accent, fully rounded controls, Poppins headings. */
+  forest: {
+    name: 'Forest',
     primary: '#008550',
     secondary: '#e4e428',
     secondaryFg: '#052a1a',
@@ -261,7 +262,6 @@ export const presets = {
     radius: 'pill',
     font: '"Manrope", ui-sans-serif, system-ui, sans-serif',
     fontDisplay: '"Poppins", "Manrope", ui-sans-serif, sans-serif',
-    headerGradient: ['#008550', '#0a4a2e'],
     canvas: '#f6f8f3',
     icons: { style: 'duotone', stroke: 1.9 },
   },
@@ -287,7 +287,7 @@ export const presets = {
     font: '"Inter", ui-sans-serif, system-ui, sans-serif',
     canvas: '#faf7f5',
   },
-} satisfies Record<string, KilnTheme>
+} satisfies Record<string, PoetTheme>
 
 export type PresetName = keyof typeof presets
 
@@ -298,7 +298,7 @@ export interface NavConfigItem {
   label: string
   /** Route path (web URL / expo-router path). */
   href: string
-  /** Icon name from the Kiln set. */
+  /** Icon name from the Poet set. */
   icon?: string
   badge?: number | string
   /** Only active on an exact path match. */

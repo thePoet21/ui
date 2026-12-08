@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Text as RNText, type TextProps, type TextStyle } from 'react-native'
-import { font, useKiln, type Weight } from './theme'
+import { font, usePoet, type Weight } from './theme'
 
 export type TextVariant = 'display' | 'title' | 'heading' | 'body' | 'label' | 'caption' | 'overline'
 export type TextTone = 'default' | 'muted' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'onPrimary' | 'inverse'
@@ -27,7 +27,7 @@ export interface KTextProps extends TextProps {
 
 /** Themed text. Named `Text` so screens read like the web kit. */
 export function Text({ variant = 'body', tone = 'default', weight, align, numeric, style, children, ...rest }: KTextProps) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const v = SIZES[variant]
   const color = {
     default: t.color.fg,

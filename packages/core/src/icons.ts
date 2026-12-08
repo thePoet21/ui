@@ -2,10 +2,10 @@
  * Icon registry shared by web and native. Register custom or redrawn icons
  * once (e.g. in system config) and both platforms render them.
  */
-import { glyphs, type Glyph, type IconCategory, type KilnIconName } from './glyphs'
+import { glyphs, type Glyph, type IconCategory, type PoetIconName } from './glyphs'
 
 /** A built-in name, or any name a system registered. */
-export type IconName = KilnIconName | (string & {})
+export type IconName = PoetIconName | (string & {})
 
 export type CustomGlyph = string | (Omit<Glyph, 'category'> & { category?: IconCategory | (string & {}) })
 

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import type { ShellUser } from '@kiln/ui'
+import type { ShellUser } from '@thepoet21/ui'
 
 /**
  * Demo auth kept in sessionStorage. Replace signIn/signOut with your API

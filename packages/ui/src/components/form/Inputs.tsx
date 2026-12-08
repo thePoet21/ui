@@ -29,12 +29,12 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ icon, prefix, suffix, invalid, onClear, className, ...rest }, ref) {
   const fp = useFieldProps(rest, invalid)
   const plain = !icon && !prefix && !suffix && !onClear
-  if (plain) return <input ref={ref} className={cn('kiln-field', className)} {...rest} {...fp} />
+  if (plain) return <input ref={ref} className={cn('poet-field', className)} {...rest} {...fp} />
   return (
-    <div className={cn('kiln-field flex items-center gap-2 !py-0 !pr-1.5 focus-within:outline-none', !!fp['aria-invalid'] && 'border-danger', rest.disabled && 'cursor-not-allowed opacity-60 bg-subtle', className)} aria-invalid={fp['aria-invalid']}>
+    <div className={cn('poet-field flex items-center gap-2 !py-0 !pr-1.5 focus-within:outline-none', !!fp['aria-invalid'] && 'border-danger', rest.disabled && 'cursor-not-allowed opacity-60 bg-subtle', className)} aria-invalid={fp['aria-invalid']}>
       {icon && <span className="shrink-0 text-muted">{renderIcon(icon, 'size-4')}</span>}
       {prefix && <span className="shrink-0 border-r border-line pr-2 text-sm text-muted">{prefix}</span>}
-      <input ref={ref} className="h-(--kiln-ctl-h) min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted/70 disabled:cursor-not-allowed" {...rest} {...fp} />
+      <input ref={ref} className="h-(--poet-ctl-h) min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted/70 disabled:cursor-not-allowed" {...rest} {...fp} />
       {onClear && rest.value ? (
         <button type="button" onClick={onClear} aria-label="Clear" className="grid size-6 shrink-0 place-items-center rounded text-muted hover:bg-subtle hover:text-fg">
           <XIcon size={14} />
@@ -56,7 +56,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   const len = typeof rest.value === 'string' ? rest.value.length : 0
   return (
     <div>
-      <textarea ref={ref} rows={rows} className={cn('kiln-field resize-y !rounded-box', className)} {...rest} {...fp} />
+      <textarea ref={ref} rows={rows} className={cn('poet-field resize-y !rounded-box', className)} {...rest} {...fp} />
       {showCount && rest.maxLength && (
         <p className="mt-1 text-right text-xs tabular-nums text-muted">
           {len} / {rest.maxLength}
@@ -79,7 +79,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   const fp = useFieldProps(rest, invalid)
   return (
     <div className="relative">
-      <select ref={ref} className={cn('kiln-field appearance-none pr-9', className)} {...rest} {...fp}>
+      <select ref={ref} className={cn('poet-field appearance-none pr-9', className)} {...rest} {...fp}>
         {placeholder && (
           <option value="" disabled={rest.required}>
             {placeholder}
@@ -116,7 +116,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
       ref={setRef}
       id={cid}
       type="checkbox"
-      className={cn('kiln-focus size-4 shrink-0 cursor-pointer rounded-[4px] border-line accent-[var(--kiln-primary)] disabled:cursor-not-allowed', !label && className)}
+      className={cn('poet-focus size-4 shrink-0 cursor-pointer rounded-[4px] border-line accent-[var(--poet-primary)] disabled:cursor-not-allowed', !label && className)}
       {...rest}
     />
   )
@@ -164,7 +164,7 @@ export function RadioGroup<V extends string>({ name, value, onChange, options, v
               o.disabled && 'cursor-not-allowed opacity-50',
             )}
           >
-            <input type="radio" name={n} value={o.value} checked={checked} disabled={o.disabled} onChange={() => onChange(o.value)} className="kiln-focus mt-0.5 size-4 accent-[var(--kiln-primary)]" />
+            <input type="radio" name={n} value={o.value} checked={checked} disabled={o.disabled} onChange={() => onChange(o.value)} className="poet-focus mt-0.5 size-4 accent-[var(--poet-primary)]" />
             <span>
               <span className="font-medium text-fg">{o.label}</span>
               {o.description && <span className="block text-xs text-muted">{o.description}</span>}
@@ -200,7 +200,7 @@ export function Switch({ checked, onChange, label, description, disabled, size =
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'kiln-focus relative inline-flex shrink-0 cursor-pointer items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+        'poet-focus relative inline-flex shrink-0 cursor-pointer items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50',
         size === 'sm' ? 'h-5 w-9' : 'h-6 w-11',
         checked ? 'bg-primary' : 'bg-line',
       )}
@@ -273,7 +273,7 @@ export function FileDrop({ onFiles, accept, multiple, maxSizeMb, files, onRemove
           take(e.dataTransfer.files)
         }}
         className={cn(
-          'kiln-focus flex cursor-pointer flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed px-6 py-8 text-center transition',
+          'poet-focus flex cursor-pointer flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed px-6 py-8 text-center transition',
           over ? 'border-primary bg-primary/5' : 'border-line hover:border-primary/50 hover:bg-subtle/60',
           f?.invalid && 'border-danger',
         )}

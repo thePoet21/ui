@@ -8,9 +8,9 @@ import { useFloating } from '../Menu'
 import { useField } from './Field'
 
 /* ------------------------------------------------------------------ */
-/* Date helpers live in @kiln/core (shared with native). */
-import { addDays, addMonths, fromISODate, rangePresets, sameDay, startOfMonth, toISODate, today, type DateRange, type ISODate } from '@kiln/core'
-export { toISODate, fromISODate, rangePresets, formatRange, type DateRange, type ISODate } from '@kiln/core'
+/* Date helpers live in @thepoet21/core (shared with native). */
+import { addDays, addMonths, fromISODate, rangePresets, sameDay, startOfMonth, toISODate, today, type DateRange, type ISODate } from '@thepoet21/core'
+export { toISODate, fromISODate, rangePresets, formatRange, type DateRange, type ISODate } from '@thepoet21/core'
 
 /* ------------------------------------------------------------------ */
 /* Calendar grid                                                        */
@@ -102,7 +102,7 @@ export function Calendar({
     return Array.from({ length: hi - lo + 1 }, (_, i) => hi - i)
   }, [min, max, t])
 
-  const navBtn = 'kiln-focus grid size-8 place-items-center rounded-ctl text-muted hover:bg-subtle hover:text-fg'
+  const navBtn = 'poet-focus grid size-8 place-items-center rounded-ctl text-muted hover:bg-subtle hover:text-fg'
 
   return (
     <div className="w-[17rem]">
@@ -118,7 +118,7 @@ export function Calendar({
               aria-label="Month"
               value={first.getMonth()}
               onChange={(e) => onMonthChange(new Date(first.getFullYear(), Number(e.target.value), 1))}
-              className="kiln-focus rounded-ctl bg-transparent px-1 py-1 text-sm font-semibold hover:bg-subtle"
+              className="poet-focus rounded-ctl bg-transparent px-1 py-1 text-sm font-semibold hover:bg-subtle"
             >
               {Array.from({ length: 12 }, (_, m) => (
                 <option key={m} value={m}>
@@ -130,7 +130,7 @@ export function Calendar({
               aria-label="Year"
               value={first.getFullYear()}
               onChange={(e) => onMonthChange(new Date(Number(e.target.value), first.getMonth(), 1))}
-              className="kiln-focus rounded-ctl bg-transparent px-1 py-1 text-sm font-semibold hover:bg-subtle"
+              className="poet-focus rounded-ctl bg-transparent px-1 py-1 text-sm font-semibold hover:bg-subtle"
             >
               {years.map((y) => (
                 <option key={y} value={y}>
@@ -187,7 +187,7 @@ export function Calendar({
                 onMouseEnter={() => onHover?.(d)}
                 onKeyDown={(e) => onKey(e, d)}
                 className={cn(
-                  'kiln-focus relative grid size-9 place-items-center rounded-full text-sm tabular-nums transition',
+                  'poet-focus relative grid size-9 place-items-center rounded-full text-sm tabular-nums transition',
                   outside && 'text-muted/60',
                   dis ? 'cursor-not-allowed text-muted/40 line-through' : !isSel && 'hover:bg-subtle',
                   isSel && 'bg-primary font-semibold text-primary-fg',
@@ -246,7 +246,7 @@ function Trigger({
       aria-invalid={invalid || undefined}
       aria-describedby={describedBy}
       onClick={onClick}
-      className={cn('kiln-field flex items-center gap-2 text-left', className)}
+      className={cn('poet-field flex items-center gap-2 text-left', className)}
     >
       <Icon name={icon} size={16} className="text-muted" />
       <span className={cn('min-w-0 flex-1 truncate', !text && 'text-muted/80')}>{text || placeholder}</span>
@@ -357,7 +357,7 @@ export function DatePicker({
       />
       {open &&
         createPortal(
-          <div ref={panel} style={style} role="dialog" aria-label="Choose date" className="kiln-scroll z-[60] overflow-y-auto rounded-box border border-line bg-surface p-3 text-fg shadow-xl shadow-black/10 animate-kiln-pop">
+          <div ref={panel} style={style} role="dialog" aria-label="Choose date" className="poet-scroll z-[60] overflow-y-auto rounded-box border border-line bg-surface p-3 text-fg shadow-xl shadow-black/10 animate-poet-pop">
             <Calendar
               month={month}
               onMonthChange={setMonth}
@@ -373,7 +373,7 @@ export function DatePicker({
               onFocusDate={setFocusDate}
             />
             <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
-              <button type="button" disabled={!!todayDisabled} onClick={() => pick(today())} className="kiln-focus rounded px-2 py-1 text-sm font-semibold text-primary-ink hover:bg-subtle disabled:opacity-40">
+              <button type="button" disabled={!!todayDisabled} onClick={() => pick(today())} className="poet-focus rounded px-2 py-1 text-sm font-semibold text-primary-ink hover:bg-subtle disabled:opacity-40">
                 Today
               </button>
               {clearable && value && (
@@ -383,7 +383,7 @@ export function DatePicker({
                     onChange(null)
                     close()
                   }}
-                  className="kiln-focus rounded px-2 py-1 text-sm text-muted hover:bg-subtle hover:text-fg"
+                  className="poet-focus rounded px-2 py-1 text-sm text-muted hover:bg-subtle hover:text-fg"
                 >
                   Clear
                 </button>
@@ -498,7 +498,7 @@ export function DateRangePicker({
       />
       {open &&
         createPortal(
-          <div ref={panel} style={style} role="dialog" aria-label="Choose date range" className="kiln-scroll z-[60] flex max-w-[calc(100vw-1rem)] flex-col overflow-y-auto rounded-box border border-line bg-surface text-fg shadow-xl shadow-black/10 animate-kiln-pop sm:flex-row">
+          <div ref={panel} style={style} role="dialog" aria-label="Choose date range" className="poet-scroll z-[60] flex max-w-[calc(100vw-1rem)] flex-col overflow-y-auto rounded-box border border-line bg-surface text-fg shadow-xl shadow-black/10 animate-poet-pop sm:flex-row">
             {quick.length > 0 && (
               <div className="no-scrollbar flex gap-1 overflow-x-auto border-b border-line p-2 sm:w-40 sm:flex-col sm:overflow-visible sm:border-b-0 sm:border-r">
                 {quick.map((p) => (
@@ -507,7 +507,7 @@ export function DateRangePicker({
                     type="button"
                     onClick={() => applyPreset(p.range())}
                     className={cn(
-                      'kiln-focus shrink-0 whitespace-nowrap rounded-[calc(var(--kiln-radius-box)-2px)] px-2.5 py-1.5 text-left text-sm transition',
+                      'poet-focus shrink-0 whitespace-nowrap rounded-[calc(var(--poet-radius-box)-2px)] px-2.5 py-1.5 text-left text-sm transition',
                       activePreset === p.label ? 'bg-primary/10 font-semibold text-primary-ink' : 'hover:bg-subtle',
                     )}
                   >
@@ -560,7 +560,7 @@ export function DateRangePicker({
                       onChange(null)
                       close()
                     }}
-                    className="kiln-focus rounded px-2 py-1 text-muted hover:bg-subtle hover:text-fg"
+                    className="poet-focus rounded px-2 py-1 text-muted hover:bg-subtle hover:text-fg"
                   >
                     Clear
                   </button>

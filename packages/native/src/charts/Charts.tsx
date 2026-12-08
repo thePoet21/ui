@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { Pressable, View, type LayoutChangeEvent } from 'react-native'
 import Svg, { Circle, Defs, G, Line, LinearGradient, Path, Rect, Stop, Text as SvgText } from 'react-native-svg'
-import { alpha, fmt } from '@kiln/core'
+import { alpha, fmt } from '@thepoet21/core'
 import { Text } from '../Text'
-import { shadow, useKiln } from '../theme'
+import { shadow, usePoet } from '../theme'
 
 export interface Series {
   key: string
@@ -53,13 +53,13 @@ interface CartesianProps<T> {
 }
 
 function useSeriesColors(series: Series[]) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   return (i: number) => series[i].color ?? (series.length === 1 ? t.color.primary : t.viz.series[i % 8])
 }
 
 /** Tap a point/bar to see its values (the touch equivalent of a hover tooltip). */
 function Tip({ x, width, title, rows }: { x: number; width: number; title: string; rows: { label: string; color: string; value: string }[] }) {
-  const { tokens: t, isDark } = useKiln()
+  const { tokens: t, isDark } = usePoet()
   const w = 160
   const left = Math.max(0, Math.min(x - w / 2, width - w))
   return (
@@ -77,7 +77,7 @@ function Tip({ x, width, title, rows }: { x: number; width: number; title: strin
 }
 
 function Cartesian<T extends Record<string, unknown>>({ data, x, series, height = 220, valueFormat = compact, xFormat, legend, kind, stacked }: CartesianProps<T> & { kind: 'bar' | 'line' | 'area'; stacked?: boolean }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const colorOf = useSeriesColors(series)
   const { width, onLayout } = useWidth()
   const [active, setActive] = useState<number | null>(null)
@@ -203,7 +203,7 @@ export interface DonutDatum {
 }
 
 export function DonutChart({ data, size = 180, valueFormat = (n: number) => fmt.number(n), centerLabel = 'Total', showLegend = true }: { data: DonutDatum[]; size?: number; valueFormat?: ValueFormat; centerLabel?: string; showLegend?: boolean }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const [active, setActive] = useState<number | null>(null)
   const total = data.reduce((s, d) => s + d.value, 0)
   const colored = data.map((d, i) => ({ ...d, color: d.color ?? t.viz.series[i % 8] }))
@@ -252,7 +252,7 @@ export function DonutChart({ data, size = 180, valueFormat = (n: number) => fmt.
 }
 
 export function Sparkline({ values, color, height = 36, width: fixed }: { values: number[]; color?: string; height?: number; width?: number }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const { width: measured, onLayout } = useWidth(fixed ?? 0)
   const w = fixed ?? measured
   const stroke = color ?? t.color.primary
@@ -281,7 +281,7 @@ export function Sparkline({ values, color, height = 36, width: fixed }: { values
 
 /** Ranked horizontal bars (top customers, branches, reasons). */
 export function BarList({ items, valueFormat = (n: number) => fmt.number(n), max }: { items: { label: string; value: number }[]; valueFormat?: ValueFormat; max?: number }) {
-  const { tokens: t } = useKiln()
+  const { tokens: t } = usePoet()
   const top = max ?? Math.max(1, ...items.map((i) => i.value))
   return (
     <View style={{ gap: 8 }}>

@@ -1,13 +1,13 @@
-// @kiln/native — Kiln UI for React Native & Expo. Same names and props as @kiln/ui where it makes sense.
+// @thepoet21/native — thePoet21 UI for React Native & Expo. Same names and props as @thepoet21/ui where it makes sense.
 
 // Theme, tokens, provider
-export { useKiln, useTokens, font, controlHeight, shadow, type KilnExporter, type Weight } from './theme'
-export { KilnProvider, type KilnProviderProps } from './provider'
-export { presets, resolveTokens, mix, alpha, readableOn, fmt, type KilnTheme, type KilnTokens, type PresetName, type IconTheme, type NativeFonts } from '@kiln/core'
+export { usePoet, useTokens, font, controlHeight, shadow, type PoetExporter, type Weight } from './theme'
+export { PoetProvider, type PoetProviderProps } from './provider'
+export { presets, resolveTokens, mix, alpha, readableOn, fmt, type PoetTheme, type PoetTokens, type PresetName, type IconTheme, type NativeFonts } from '@thepoet21/core'
 
 // Icons + text
 export { Icon, IconColorContext, renderIcon, tabIcon, registerIcons, hasIcon, listIcons, type IconProps, type IconLike, type IconName, type CustomGlyph } from './Icon'
-export { glyphs, type KilnIconName, type IconCategory } from '@kiln/core'
+export { glyphs, type PoetIconName, type IconCategory } from '@thepoet21/core'
 export { Text, type KTextProps, type TextVariant, type TextTone } from './Text'
 
 // Basics
@@ -47,4 +47,4 @@ export {
   reportHtml,
   documentHtml,
   displayValue,
-} from '@kiln/core'
+} from '@thepoet21/core'

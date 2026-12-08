@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { ArrowLeft, CheckCircle } from '../../icons'
-import { KLink } from '../../theme/KilnProvider'
+import { KLink } from '../../theme/PoetProvider'
 import { statusMeta } from '../Badge'
 import { Icon } from '../../icons/Icon'
 import { OnBrandContext, renderIcon, type IconLike } from '../Button'
@@ -21,7 +21,7 @@ export interface PageHeaderProps {
   /** Right-side actions. Buttons here switch to their on-brand look automatically. */
   actions?: ReactNode
   children?: ReactNode
-  /** banner = branded gradient (default); plain = title on the page background. */
+  /** banner = solid brand-coloured block (default; theme.header / theme.headerGradient); plain = title on the page background. */
   variant?: 'banner' | 'plain'
   className?: string
 }
@@ -34,9 +34,9 @@ export function PageHeader({ title, subtitle, icon, info, status, breadcrumbs, b
   return (
     <div className={cn('mb-6', className)}>
       {(breadcrumbs || back) && (
-        <div className="mb-3 flex flex-wrap items-center gap-3" data-kiln-print="hide">
+        <div className="mb-3 flex flex-wrap items-center gap-3" data-poet-print="hide">
           {back && (
-            <KLink href={back.href} className="kiln-focus inline-flex items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg">
+            <KLink href={back.href} className="poet-focus inline-flex items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg">
               <ArrowLeft size={14} />
               {back.label ?? 'Back'}
             </KLink>
@@ -49,15 +49,8 @@ export function PageHeader({ title, subtitle, icon, info, status, breadcrumbs, b
           'relative overflow-hidden',
           banner && 'rounded-card px-5 py-5 text-white shadow-lg shadow-primary/10 lg:px-7 lg:py-6',
         )}
-        style={banner ? { background: 'linear-gradient(115deg, var(--kiln-header-from), var(--kiln-header-to))' } : undefined}
+        style={banner ? { background: 'linear-gradient(115deg, var(--poet-header-from), var(--poet-header-to))' } : undefined}
       >
-        {banner && (
-          <svg className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 opacity-[0.08]" viewBox="0 0 200 200" aria-hidden>
-            <circle cx="100" cy="100" r="98" fill="none" stroke="white" strokeWidth="2" />
-            <circle cx="100" cy="100" r="64" fill="none" stroke="white" strokeWidth="2" />
-            <circle cx="100" cy="100" r="30" fill="white" />
-          </svg>
-        )}
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-start gap-3.5">
             {icon && (
@@ -81,7 +74,7 @@ export function PageHeader({ title, subtitle, icon, info, status, breadcrumbs, b
           </div>
           {right && (
             <OnBrandContext.Provider value={banner}>
-              <div className="flex flex-wrap items-center gap-2" data-kiln-print="hide">
+              <div className="flex flex-wrap items-center gap-2" data-poet-print="hide">
                 {right}
               </div>
             </OnBrandContext.Provider>
@@ -94,7 +87,7 @@ export function PageHeader({ title, subtitle, icon, info, status, breadcrumbs, b
 
 /** Vertical rhythm for page content. */
 export function Page({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('space-y-6 animate-kiln-slide-up', className)}>{children}</div>
+  return <div className={cn('space-y-6 animate-poet-slide-up', className)}>{children}</div>
 }
 
 /** Row of filters above a table or chart grid. */
@@ -122,7 +115,7 @@ export interface AuthLayoutProps {
 export function AuthLayout({ brand, headline, highlights, title, subtitle, children, footer }: AuthLayoutProps) {
   return (
     <div className="grid min-h-screen bg-canvas lg:grid-cols-[1.05fr_1fr]">
-      <div className="relative hidden overflow-hidden p-10 text-white lg:flex lg:flex-col" style={{ background: 'linear-gradient(140deg, var(--kiln-header-from), var(--kiln-header-to))' }}>
+      <div className="relative hidden overflow-hidden p-10 text-white lg:flex lg:flex-col" style={{ background: 'linear-gradient(140deg, var(--poet-header-from), var(--poet-header-to))' }}>
         <svg className="pointer-events-none absolute -bottom-32 -right-32 size-[520px] opacity-10" viewBox="0 0 200 200" aria-hidden>
           <circle cx="100" cy="100" r="98" fill="none" stroke="white" strokeWidth="1.5" />
           <circle cx="100" cy="100" r="70" fill="none" stroke="white" strokeWidth="1.5" />
