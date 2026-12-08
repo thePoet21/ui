@@ -32,6 +32,8 @@ npm run blade2react -- /path/to/laravel-app --write    # convert
 It writes Inertia + React pages and switches controllers and routes for pages that convert
 completely. Most real pages need some hand work; see [packages/blade2react](packages/blade2react/README.md).
 
+Step-by-step instructions: [usage guide](docs/USAGE.md).
+
 ## Websites
 
 `@thepoet21/ui` also ships general website blocks: not only for system landing pages, but for any
