@@ -136,11 +136,13 @@ npm run deploy-and-convert /path/to/live/laravel/directory
 <head>
     <meta charset="UTF-8">
     <title inertia>Your App</title>
+    @routes
+    @viteReactRefresh
     @vite('resources/css/app.css')
     @vite('resources/js/app.jsx')
 </head>
 <body>
-    <div id="app" data-page="{{ json_encode($page) }}"></div>
+    @inertia
 </body>
 </html>
 ```
@@ -178,9 +180,150 @@ return inertia('Admin/Users/Index', ['users' => $users]);
 |---------|-------|----------|
 | "View [app] not found" | Missing `app.blade.php` | Create proper Inertia layout in `resources/views/app.blade.php` |
 | Blank React pages | `app.jsx` using old React setup | Use `createInertiaApp()` from `@inertiajs/react` |
+| Inertia null page / `.component` errors | Invalid root mount / malformed page boot data | Use `@inertia` root + standard `createInertiaApp()` bootstrap |
 | "Could not load Layouts/X" | Missing layout files | Create all layouts in `resources/js/Layouts/` |
 | Build fails with ERESOLVE | Vite version mismatch | Use `laravel-vite-plugin` ^3 for Vite 8+ |
 | Routes not resolving | Ziggy not installed | Run `composer require tightenco/ziggy` and `php artisan ziggy:generate` |
+| `route('...')` undefined in React | Ziggy routes not injected in root view | Add `@routes` in `app.blade.php` |
+| Page renders as plain HTML (unstyled) | Public theme/vendor assets not loaded after migration | Route-scope legacy assets (or migrate styles fully) in Inertia root view |
+
+---
+
+## ✅ Next-Project Migration Playbook (Use This Every Time)
+
+1. **Root view first (non-negotiable):**
+   - `@routes`
+   - `@viteReactRefresh`
+   - `@vite('resources/css/app.css')`
+   - `@vite('resources/js/app.jsx')`
+   - `@inertia`
+
+2. **Use standard Inertia boot only:**
+   - `createInertiaApp(...)`
+   - `resolvePageComponent(...)`
+   - No custom JSON parsing unless debugging.
+
+3. **Ziggy wiring:**
+   - Ensure Ziggy package is installed.
+   - Ensure `@routes` exists in root blade.
+   - Verify `route('name')` works in React pages.
+
+4. **Theme/assets strategy before route switch:**
+   - If pages still depend on legacy CSS/JS, load those assets by route group.
+   - If doing full rewrite, move to UI-pack/theme CSS for migrated routes.
+   - Never mix blindly across all routes.
+
+5. **UI-pack integration guardrails (`@thepoet21/ui`):**
+   - Wrap app in `PoetProvider` once in `app.jsx`.
+   - Use a link adapter compatible with Inertia.
+   - For Tailwind v3 Laravel apps, prefer standalone CSS delivery (or validate PostCSS/Tailwind compatibility first).
+
+6. **Animation preservation plan:**
+   - Keep AOS/animation vendor assets route-scoped during migration.
+   - Add `data-aos` hooks on rewritten sections.
+   - Re-test after hard refresh.
+
+7. **Verification gates before declaring done:**
+   - `npm run build` passes.
+   - Landing route loads and styled.
+   - No console errors.
+   - Key public routes (`/`, products/blog/contact/about) still render correctly.
+
+---
+
+## 📌 Copy-Paste Conversion Starter Template
+
+Use this starter as your baseline on every new Laravel → Inertia React migration.
+
+### 1) Root Inertia Blade (`resources/views/app.blade.php`)
+
+```blade
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title inertia>My App</title>
+
+    {{-- Ziggy named routes for route('...') in React --}}
+    @routes
+
+    {{-- Required for Vite + React HMR --}}
+    @viteReactRefresh
+
+    @vite('resources/css/app.css')
+    @vite('resources/js/app.jsx')
+</head>
+<body>
+    @inertia
+</body>
+</html>
+```
+
+### 2) Inertia app entry (`resources/js/app.jsx`)
+
+```jsx
+import './bootstrap'
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { Link, createInertiaApp } from '@inertiajs/react'
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
+
+createInertiaApp({
+  title: (title) => `${title} - My App`,
+  resolve: (name) =>
+    resolvePageComponent(
+      `./Pages/${name}.jsx`,
+      import.meta.glob('./Pages/**/*.jsx'),
+    ),
+  setup({ el, App, props }) {
+    // Link adapter: external/hash links stay normal anchors; app links use Inertia
+    const InertiaLink = ({ href, ...linkProps }) => {
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('http')) {
+        return <a href={href} {...linkProps} />
+      }
+      return <Link href={href} {...linkProps} />
+    }
+
+    createRoot(el).render(<App {...props} linkComponent={InertiaLink} />)
+  },
+})
+```
+
+### 3) Controller return pattern
+
+```php
+// Before
+return view('admin.users', compact('users'));
+
+// After
+return inertia('Admin/Users/Index', ['users' => $users]);
+```
+
+### 4) Route-scoped public asset fallback (when pages still depend on legacy theme)
+
+If migrated public pages render as plain HTML, keep legacy assets only for affected route groups:
+
+```blade
+@if (request()->routeIs('landingpage', 'nova.products', 'about', 'contact', 'blog', 'blog.show'))
+    <link href="{{ asset('legacy/theme.css') }}" rel="stylesheet">
+    <script src="{{ asset('legacy/theme.js') }}"></script>
+@endif
+```
+
+### 5) Quick validation commands
+
+```bash
+# frontend build must pass
+npm run build
+
+# app root should contain @inertia in blade
+grep -c '@inertia' resources/views/app.blade.php
+
+# sanity check key route
+curl -sS http://127.0.0.1:8000/ | head -40
+```
 
 ---
 

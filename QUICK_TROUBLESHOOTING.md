@@ -4,37 +4,84 @@ Fast reference for common issues and their fixes.
 
 ---
 
+## TL;DR Copy-Paste Starter
+
+Use this baseline first before debugging anything else.
+
+### `resources/views/app.blade.php`
+```blade
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title inertia>My App</title>
+  @routes
+  @viteReactRefresh
+  @vite('resources/css/app.css')
+  @vite('resources/js/app.jsx')
+</head>
+<body>
+  @inertia
+</body>
+</html>
+```
+
+### `resources/js/app.jsx`
+```jsx
+import './bootstrap'
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { createInertiaApp } from '@inertiajs/react'
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
+
+createInertiaApp({
+  resolve: (name) =>
+    resolvePageComponent(
+      `./Pages/${name}.jsx`,
+      import.meta.glob('./Pages/**/*.jsx'),
+    ),
+  setup({ el, App, props }) {
+    createRoot(el).render(<App {...props} />)
+  },
+})
+```
+
+### Quick verify
+```bash
+npm run build
+grep -c '@inertia' resources/views/app.blade.php
+```
+
+---
+
 ## ⚡ 30-Second Fixes
 
 ### "Cannot read properties of null (reading 'component')" ⭐ MOST COMMON
 
-**THE FIX** (1 change, 30 seconds):
+**THE FIX (preferred, modern Inertia root):**
 ```bash
-# Edit: resources/views/app.blade.php
-# Change line 15 from:
-#   <div id="app" data-page="{{ json_encode($page) }}"></div>
-# To:
-#   <div id="app" data-page="{!! json_encode($page) !!}"></div>
-
-# Key: {{ }} = HTML-escape (breaks JSON)
-#      {!! !!} = raw output (correct for JSON)
+# resources/views/app.blade.php should use:
+#   @routes
+#   @viteReactRefresh
+#   @vite('resources/css/app.css')
+#   @vite('resources/js/app.jsx')
+# body should use:
+#   @inertia
 ```
 
-**Why this fixes it:**
-- Blade's `{{ }}` converts `"` to `&quot;`, breaking JSON
-- Inertia can't parse broken JSON, so page data is null
-- Using `{!! !!}` outputs raw JSON that Inertia can parse
+**Legacy fallback (if using manual data-page mount):**
+- If you still use `<div id="app" data-page="...">`, output must be raw JSON (`{!! json_encode($page) !!}`), not escaped JSON.
 
 **Verify it's fixed:**
 ```javascript
-// In browser console (F12 → Console)
-var data = document.getElementById('app').getAttribute('data-page');
-JSON.parse(data);  // Should parse without error
+document.getElementById('app') // should exist
 ```
 
 **Detailed diagnosis if above doesn't work:**
 1. Check: `console.log(document.getElementById('app')?.getAttribute('data-page'));`
-2. If you see `&quot;` → Use the fix above
+2. If using manual `data-page` and you see `&quot;` → output is escaped; switch to raw JSON or move to `@inertia`
 3. If you see valid JSON → Check Laravel logs: `tail -f storage/logs/laravel.log`
 4. If `null` → Your blade file is broken or missing
 
@@ -83,7 +130,7 @@ JSON.parse(data);  // Should parse without error
 
 ### Check if app.blade.php has correct content
 ```bash
-grep -c 'id="app"' resources/views/app.blade.php
+grep -c '@inertia' resources/views/app.blade.php
 # Should output: 1
 ```
 
