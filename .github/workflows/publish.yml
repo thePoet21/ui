@@ -21,6 +21,6 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm run build:core && npm run build:ui
-      - run: npm publish --provenance -w @thepoet21/core -w @thepoet21/ui -w @thepoet21/native
+      - run: npm publish --provenance -w @thepoet21/core -w @thepoet21/ui -w @thepoet21/native -w @thepoet21/blade2react
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
