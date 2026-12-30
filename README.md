@@ -23,6 +23,9 @@ scripts/           create-system.mjs — scaffolds systems/<name> from the start
 
 ## Websites
 
+[`SEO-RULES.md`](packages/ui/SEO-RULES.md) holds the rules for public websites: text before scripts, titles, site name and icon,
+sitemaps, what to keep out of search results, and the steps for going live.
+
 `@thepoet21/ui` also ships general website blocks: not only for system landing pages, but for any
 site (company, agency, NGO, school, church, hotel, shop, portfolio).
 

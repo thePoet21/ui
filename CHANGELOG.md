@@ -2,6 +2,12 @@
 
 `@thepoet21/core`, `@thepoet21/ui` and `@thepoet21/native` are released together under one version.
 
+## Unreleased
+
+### Added
+
+- `SEO-RULES.md`: what a public website needs so that search engines can read, list and show it properly.
+
 ## 0.2.0
 
 ### Breaking
