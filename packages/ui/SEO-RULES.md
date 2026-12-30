@@ -4,11 +4,12 @@ How to build a public website so that search engines can read it, list it and sh
 section 6.
 
 **Must** = the site is not ready without it. **Should** = do it unless there is a reason not to.
+**[check]** = `poet-check --seo` tests this for you. The rest needs a person to look.
 
 ## 1. The page has its text before any script runs
 
 - **Must:** the HTML the server sends already holds the page's heading, text and links. A React page that sends an empty
-  `<div id="root"></div>` gives search engines and link previews almost nothing. Prerender it at build time, or render it on the server.
+  `<div id="root"></div>` gives search engines and link previews almost nothing. Prerender it at build time, or render it on the server. **[check]**
 - **Must:** pages made from a database (articles, events, products) get the same treatment, not only the fixed ones.
 - **Must:** the prerendered text and the text people see are the same.
 - **Should:** rebuild prerendered pages after large content changes, so the text does not go out of date.
@@ -18,18 +19,18 @@ section 6.
 ## 2. Each page describes itself
 
 - **Must:** its own `<title>`: what the page is, then the site's name. The homepage puts the name first, then what the
-  organisation does and where: "Lakeview Studio | Interior Design in Lilongwe".
-- **Must:** its own `<meta name="description">`: one or two plain sentences, about 150 characters. Search engines may show other text.
-- **Must:** one `<link rel="canonical">` with the full public address.
+  organisation does and where: "Lakeview Studio | Interior Design in Lilongwe". **[check]**
+- **Must:** its own `<meta name="description">`: one or two plain sentences, about 150 characters. Search engines may show other text. **[check]**
+- **Must:** one `<link rel="canonical">` with the full public address. **[check]**
 - **Must:** one `h1` that says what the page is about, in words people would search for. A slogan does not do this.
-- **Should:** `og:title`, `og:description`, `og:url`, `og:image` (1200 x 630, full address) and `twitter:card`, so shared links show a picture.
+- **Should:** `og:title`, `og:description`, `og:url`, `og:image` (1200 x 630, full address) and `twitter:card`, so shared links show a picture. **[check]**
 - Set `lang` on `<html>`. Give images alt text that says what they show.
 
 ## 3. The site's name and icon in the results
 
 Google chooses the name shown above the address. It cannot be forced, but these make the right one likely:
 
-- **Must:** `WebSite` structured data on the homepage, at the root of the domain:
+- **Must:** `WebSite` structured data on the homepage, at the root of the domain: **[check]**
 
   ```html
   <script type="application/ld+json">
@@ -43,9 +44,9 @@ Google chooses the name shown above the address. It cannot be forced, but these 
   </script>
   ```
 
-- **Must:** the same name in `og:site_name`, the homepage title and the visible page.
+- **Must:** the same name in `og:site_name`, the homepage title and the visible page. **[check]**
 - **Must:** a square icon, larger than 48 x 48, linked with `<link rel="icon">` on the homepage, and a working `/favicon.ico`.
-  A wide logo squeezed into a square cannot be read.
+  A wide logo squeezed into a square cannot be read. **[check]**
 - Tell the client that a new name or icon can take days or weeks to appear, even when everything is right.
 
 ## 4. Structured data
@@ -57,23 +58,23 @@ Google chooses the name shown above the address. It cannot be forced, but these 
 
 ## 5. Addresses
 
-- **Must:** one public address. `http` and the other of `www` or no `www` go to it with a 301, in one step.
-- **Must:** a page that does not exist returns status 404, not the homepage with status 200. Single-page apps get this wrong by default.
+- **Must:** one public address. `http` and the other of `www` or no `www` go to it with a 301, in one step. **[check]**
+- **Must:** a page that does not exist returns status 404, not the homepage with status 200. Single-page apps get this wrong by default. **[check]**
 - **Must:** an address that changes sends people to the new one with a 301.
 - Use short, readable addresses: `/programs/drone-training`, not `/page?id=7`. No `#` addresses for public pages.
-- Choose addresses with or without a final slash, and redirect the other.
+- Choose addresses with or without a final slash, and redirect the other. **[check]**
 
 ## 6. What may be listed
 
-- **Must:** `robots.txt` exists, does not block CSS, scripts or images, and names every sitemap.
+- **Must:** `robots.txt` exists, does not block CSS, scripts or images, and names every sitemap. **[check]**
 - **Must:** `sitemap.xml` lists every public page by its canonical address, and pages from the database too. Leave out pages
-  that redirect, are missing or are set to `noindex`.
+  that redirect, are missing or are set to `noindex`. **[check]**
 - `lastmod` is the date the page really changed, or is left out.
 - **Must:** test sites, admin areas and private pages stay out of the results. Use a sign-in for anything private.
   `robots.txt` hides nothing: anyone can read it.
 - To remove a page from the results, use `noindex` and do **not** block it in `robots.txt`. A blocked page is never read, so
   the `noindex` is never seen.
-- **Must:** remove any `noindex` left from testing before launch.
+- **Must:** remove any `noindex` left from testing before launch. **[check]**
 
 ## 7. Speed and phones
 
@@ -93,7 +94,17 @@ Google chooses the name shown above the address. It cannot be forced, but these 
 
 ## 9. Going live
 
-Check the live site, not only the build:
+Check the live site, not only the build. List the homepage and one page of each kind:
+
+```bash
+npx poet-check https://www.example.com --routes /,/about,/articles/first-article --seo
+```
+
+It only reads pages. It compares the HTML the server sends with the finished page, reads `robots.txt` and the sitemaps, opens
+up to 60 of the listed addresses, and tries an address that does not exist. Do not use it on a development server: `npm run dev`
+sends empty pages and never returns 404, so it always fails there.
+
+It does not test speed, whether the words are true or useful, or whether Google has listed the site. To look by hand:
 
 ```bash
 curl -s https://www.example.com/ | grep -iE "<title|canonical|<h1|ld\+json|noindex"

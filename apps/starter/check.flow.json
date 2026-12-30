@@ -1,0 +1,7 @@
+[
+  { "goto": "/login" },
+  { "fill": "Email", "with": "admin@example.com" },
+  { "fill": "Password", "with": "demo-only-1A" },
+  { "click": "Sign in" },
+  { "see": "Good morning" }
+]

@@ -25,4 +25,7 @@ import { PoetProvider, Button, DataTable, presets } from '@thepoet21/ui'
 Tailwind v3 or no Tailwind? Import `@thepoet21/ui/standalone.css` instead.
 Optional peers: `recharts` (charts), `jspdf` + `jspdf-autotable` (PDF export).
 
+`npx poet-check http://localhost:5173` checks a running page for contrast, overflow, labels, touch targets and
+script errors. The rules behind it are in [DESIGN-RULES.md](https://github.com/thePoet21/ui/blob/main/packages/ui/DESIGN-RULES.md).
+
 Docs, demos and the React Native kit: https://github.com/thePoet21/ui

@@ -31,10 +31,15 @@
   "files": [
     "dist",
     "src",
+    "bin",
     "README.md",
     "SEO-RULES.md",
+    "DESIGN-RULES.md",
     "LICENSE"
   ],
+  "bin": {
+    "poet-check": "bin/poet-check.mjs"
+  },
   "main": "./dist/index.js",
   "types": "./dist/types/index.d.ts",
   "exports": {

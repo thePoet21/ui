@@ -8,3 +8,4 @@ expo-env.d.ts
 *.tsbuildinfo
 .claude/settings.local.json
 npm-debug.log*
+shots

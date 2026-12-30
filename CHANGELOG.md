@@ -6,6 +6,10 @@
 
 ### Added
 
+- `DESIGN-RULES.md`: the design rules to follow when building with the pack.
+- `poet-check`: a command that opens pages in Chrome or Edge at desktop and phone size and checks contrast, sideways
+  scrolling, names for screen readers, touch targets, images, script errors and a click-through flow. Needs Node 22+.
+- `poet-check --seo`: checks the rules in `SEO-RULES.md` that can be measured on a built or live website.
 - `SEO-RULES.md`: what a public website needs so that search engines can read, list and show it properly.
 
 ## 0.2.0

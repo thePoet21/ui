@@ -21,10 +21,24 @@ apps/website       a complete demo website built from the site blocks, with a li
 scripts/           create-system.mjs — scaffolds systems/<name> from the starter
 ```
 
+## Design rules and checks
+
+[`DESIGN-RULES.md`](packages/ui/DESIGN-RULES.md) holds the rules for designing with the pack: colour, type, wording,
+states, accessibility, privacy, and what to do before handing over. `poet-check` tests the measurable ones on a
+running page, at desktop and phone size:
+
+```bash
+npm run check -- http://localhost:5173 --routes /login --style --shots shots
+```
+
+In any project that has `@thepoet21/ui` installed, use `npx poet-check <url>`. The starter, and every system made
+from it, has `npm run check`, which signs in and checks each page while `npm run dev` is running.
+
 ## Websites
 
 [`SEO-RULES.md`](packages/ui/SEO-RULES.md) holds the rules for public websites: text before scripts, titles, site name and icon,
-sitemaps, what to keep out of search results, and the steps for going live.
+sitemaps, what to keep out of search results, and the steps for going live. Test a built or live site with
+`npx poet-check https://www.example.com --routes /,/about --seo`.
 
 `@thepoet21/ui` also ships general website blocks: not only for system landing pages, but for any
 site (company, agency, NGO, school, church, hotel, shop, portfolio).

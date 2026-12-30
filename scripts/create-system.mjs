@@ -45,7 +45,10 @@ const pkgPath = join(dest, 'package.json')
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
 pkg.name = `@systems/${slug}`
 const port = flag('port', '')
-if (port) pkg.scripts.dev = `vite --port ${port}`
+if (port) {
+  pkg.scripts.dev = `vite --port ${port}`
+  pkg.scripts.check = pkg.scripts.check.replace('localhost:5173', `localhost:${port}`)
+}
 writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n')
 
 // system.config.ts
@@ -72,6 +75,7 @@ console.log(`
 Next:
   npm install
   npm run dev -w @systems/${slug}
+  npm run check -w @systems/${slug}     (while dev is running)
 
 Then edit systems/${slug}/src/system.config.ts (brand, theme, nav) and replace
 src/data/mock.ts with calls to your API.
